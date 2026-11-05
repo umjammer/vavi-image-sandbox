@@ -94,6 +94,7 @@ as a desktop mascot
  * https://johncostella.com/unblock/
  * https://github.com/phoboslab/qoi
  * https://github.com/stanio/xbrz-java
+ * https://github.com/play-co/bcif
 
 ---
 
