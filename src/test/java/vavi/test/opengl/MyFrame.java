@@ -26,7 +26,7 @@ public class MyFrame extends JFrame implements GLEventListener{
 
     }
     public static void main(String[] args) {
-        // TODO 自動生成されたメソッド・スタブ
+        // TODO auto-generated method stub
         MyFrame myframe = new MyFrame("テスト");
         myframe.setLocationRelativeTo(null);
         myframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

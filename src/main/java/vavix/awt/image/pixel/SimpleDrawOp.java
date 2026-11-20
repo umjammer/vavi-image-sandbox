@@ -36,10 +36,10 @@ public class SimpleDrawOp implements BufferedImageOp {
     private int dh;
 
     /**
-     * @param dx dst に対する書き出し x
-     * @param dy dst に対する書き出し y
-     * @param dw dst の幅
-     * @param dh dst の高さ
+     * @param dx x of the output position in dst
+     * @param dy y of the output position in dst
+     * @param dw width of dst
+     * @param dh height of dst
      */
     public SimpleDrawOp(int dx, int dy, int dw, int dh) {
         this.dx = dx;

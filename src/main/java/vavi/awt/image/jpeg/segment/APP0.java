@@ -39,7 +39,7 @@ public class APP0 extends Segment {
             int c3 = dis.readUnsignedByte();
             int c4 = dis.readUnsignedByte();
             int c5 = dis.readUnsignedByte();
-            sb.append("  ID: "); // ASCII 文字で "JFIF" とヌル終端
+            sb.append("  ID: "); // the ASCII string "JFIF" with null termination
             sb.append((char) c1);
             sb.append((char) c2);
             sb.append((char) c3);
@@ -48,27 +48,27 @@ public class APP0 extends Segment {
             sb.append(c5);
             sb.append('\n');
             int formatVersion = dis.readUnsignedShort();
-            sb.append("  Ver: "); // JFIF のバージョン
+            sb.append("  Ver: "); // JFIF version
             sb.append(formatVersion);
             sb.append('\n');
             int unit = dis.readUnsignedByte();
-            sb.append("  U: "); // 解像度単位 (0: 単位なし、アスペクト比を表す 1: dpi, 2: dpcm)
+            sb.append("  U: "); // resolution unit (0: no unit, represents aspect ratio, 1: dpi, 2: dpcm)
             sb.append(unit);
             sb.append('\n');
             int horizontalDencity = dis.readUnsignedShort();
-            sb.append("  Xd: "); // 横解像度
+            sb.append("  Xd: "); // horizontal resolution
             sb.append(horizontalDencity);
             sb.append('\n');
             int verticalDencity = dis.readUnsignedShort();
-            sb.append("  Yd: "); // 縦解像度
+            sb.append("  Yd: "); // vertical resolution
             sb.append(verticalDencity);
             sb.append('\n');
             int thambnailWidth = dis.readUnsignedByte();
-            sb.append("  Xt: "); // サムネイル横サイズ
+            sb.append("  Xt: "); // thumbnail horizontal size
             sb.append(thambnailWidth);
             sb.append('\n');
             int thambnailHeight = dis.readUnsignedByte();
-            sb.append("  Yt: "); // サムネイル縦サイズ
+            sb.append("  Yt: "); // thumbnail vertical size
             sb.append(thambnailHeight);
             sb.append('\n');
 

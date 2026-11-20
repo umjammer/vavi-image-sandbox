@@ -31,8 +31,8 @@ public class SimpleJava2DResampleOp implements BufferedImageOp {
     private double sy;
 
     /**
-     * @param sx 比率だよ！
-     * @param sy 比率だよ！
+     * @param sx it is a ratio!
+     * @param sy it is a ratio!
      */
     public SimpleJava2DResampleOp(double sx, double sy) {
         this.sx = sx;

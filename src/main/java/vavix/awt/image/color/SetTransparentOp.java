@@ -16,7 +16,7 @@ import java.awt.image.ColorModel;
 
 
 /**
- * これもそう、これくらい持っとけよ。
+ * same here, you ought to have at least this much.
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 060616 nsano initial version <br>

@@ -17,41 +17,41 @@ import javax.imageio.ImageIO;
 public class PC8801 {
 
     public static void main(String[] args) throws Exception {
-        // コマンドライン引数を受け取る
+        // Receive command-line arguments
         float gamma_sat = Float.parseFloat(args[2]);
         float gamma_light = Float.parseFloat(args[3]);
-        // 画像読み込み
+        // Load the image
         BufferedImage image_data = ImageIO.read(Paths.get(args[0]).toFile());
         PC8801 app = new PC8801();
         image_data = app.pc88_like(image_data, new float[] {gamma_sat, gamma_light});
-        // 画像の出力
+        // Write the image out
         ImageIO.write(image_data, "png", Paths.get(args[1]).toFile());
     }
 
-    // PC8801風の画像に変換する関数
+    // Function that converts an image into a PC8801-style image
     BufferedImage pc88_like(BufferedImage img_data, float[] gamma) {
         if (img_data.getType() != BufferedImage.TYPE_4BYTE_ABGR) {
             throw new IllegalArgumentException("should be BufferedImage#TYPE_4BYTE_ABGR");
         }
-        // 固定サイズ(横)
+        // Fixed size (width)
         final int WIDTH = 640;
-        // 実縮小サイズ(横)
+        // Actual reduced size (width)
         final int HALF_SCALE = 320;
-        // 画像データ
+        // Image data
         int width = img_data.getWidth();
         int height = img_data.getHeight();
-        // 画像縮小サイズの決定
+        // Determine the reduction size of the image
         float scale = WIDTH / (2f * width);
         int scaled_height = (int) (scale * height);
         scaled_height = (scaled_height & 1) == 1 ? scaled_height - 1 : scaled_height;
-        // 横方向の縮小画像バッファ
+        // Buffer for the image reduced horizontally
         byte[] hrzn = new byte[HALF_SCALE * 3 * height];
         int i = 0;
-        // 1pxに対応する元画像の画素数
+        // Number of pixels in the original image corresponding to 1px
         final int K_MAX = (int) (width / (float) HALF_SCALE);
         int[] k_max = IntStream.range(0, 8).map(x -> (int) (K_MAX + 0.125f * x)).toArray();
         //int[] k_max = new int[(int) (k_max + 0.5f)];
-        // 横方向の縮小
+        // Horizontal reduction
         byte[] data = ((DataBufferByte) img_data.getRaster().getDataBuffer()).getData();
         while (i < height) {
             int j = 0;
@@ -62,7 +62,7 @@ public class PC8801 {
                 float sum_b = 0f;
                 float s = 0f;
                 int end = k + k_max[j & 7] * 4;
-                // 対象範囲における色ごとの総和
+                // Sum of each color within the target range
                 while (k < end && k < (width * 4)) {
                     sum_r += data[i * width * 4 + k];
                     sum_g += data[i * width * 4 + k + 1];
@@ -70,7 +70,7 @@ public class PC8801 {
                     k += 4;
                     s += 1f;
                 }
-                // 各色の平均
+                // Average of each color
                 hrzn[i * HALF_SCALE * 3 + j * 3] = (byte) (sum_r / s);
                 hrzn[i * HALF_SCALE * 3 + j * 3 + 1] = (byte) (sum_g / s);
                 hrzn[i * HALF_SCALE * 3 + j * 3 + 2] = (byte) (sum_b / s);
@@ -78,13 +78,13 @@ public class PC8801 {
             }
             i += 1;
         }
-        // 縦方向に縮小した画像バッファ
+        // Buffer for the image reduced vertically
         byte[] vrtcl = new byte[scaled_height * HALF_SCALE * 4];
         i = 0;
-        // 1pxに対応する画素数
+        // Number of pixels corresponding to 1px
         k_max = IntStream.range(0, 8).map(x -> (int) (1f / scale + 0.125f * x)).toArray();
         //k_max = new int[(int) (1f / scale + 0.5f), (int) (1f / scale)];
-        // 高さ方向の縮小
+        // Reduction in the height direction
         int k = 0;
         while (i < scaled_height) {
             int end = k + k_max[i & 7];
@@ -96,7 +96,7 @@ public class PC8801 {
                 float sum_b = 0f;
                 float s = 0f;
                 k = k_tmp;
-                // 対象範囲における色ごとの総和
+                // Sum of each color within the target range
                 while (k < end && k < height) {
                     sum_r += hrzn[k * HALF_SCALE * 3 + j * 3];
                     sum_g += hrzn[k * HALF_SCALE * 3 + j * 3 + 1];
@@ -104,7 +104,7 @@ public class PC8801 {
                     s += 1f;
                     k += 1;
                 }
-                // 各色の平均を求める
+                // Compute the average of each color
                 vrtcl[i * HALF_SCALE * 4 + j * 4] = (byte) (sum_r / s);
                 vrtcl[i * HALF_SCALE * 4 + j * 4 + 1] = (byte) (sum_g / s);
                 vrtcl[i * HALF_SCALE * 4 + j * 4 + 2] = (byte) (sum_b / s);
@@ -112,14 +112,14 @@ public class PC8801 {
             }
             i += 1;
         }
-        // HSL変換
+        // HSL conversion
         float[] hsl_data = rgba2hsla(vrtcl);
-        // 画像バッファ(高さ1/2)
+        // Image buffer (half height)
         byte[] replaced_data = new byte[WIDTH * scaled_height * 4];
         i = 0;
         int j = 0;
         int usize = 0;
-        // カラーパレット
+        // Color palette
         final byte[][] COLOR_PALLET = {
                 {(byte) 255, 0, 0},   // red
                 {(byte) 255, (byte) 255, 0},   // yellow
@@ -130,27 +130,27 @@ public class PC8801 {
                 {0, 0, 0},   // black
                 {(byte) 255, (byte) 255, (byte) 255}  // white
         };
-        // 画素データの決定
+        // Determine the pixel data
         while (i < hsl_data.length) {
             float h = hsl_data[i];
-            // 彩度を正規化
+            // Normalize the saturation
             float s_ = hsl_data[i + 1] / 100f;
-            // 彩度を0,1に変換
+            // Convert the saturation to 0 or 1
             byte s = (byte) (Math.pow(s_, gamma[0]) + 0.5f);
-            // 明度を正規化
+            // Normalize the lightness
             float l = hsl_data[i + 2] / 100f;
-            // 明度を0,1,2,3,4or5に変換
+            // Convert the lightness to 0,1,2,3,4 or 5
             byte l_quartile = (byte) (Math.pow(l, gamma[1]) * 5f);
-            // 色を2色決定
+            // Determine the two colors
             int[] cm_cs = calc_color(h);
-            // 明度に応じて出力する色を決定
+            // Determine the color to output according to the lightness
             int[] main_color_sub_color;
             switch (l_quartile) {
             case 0:
                 main_color_sub_color = new int[] {6, 6};
                 break;
             case 1: {
-                // 暗いほうの色を採用
+                // Adopt the darker color
                 if ((cm_cs[0] & 1) == 0) {
                     main_color_sub_color = new int[] {cm_cs[0], 6};
                 } else {
@@ -167,7 +167,7 @@ public class PC8801 {
                 break;
             }
             case 3: {
-                // 明るいほうの色を採用
+                // Adopt the lighter color
                 if ((cm_cs[0] & 1) == 1) {
                     main_color_sub_color = new int[] {cm_cs[0], 7};
                 } else {
@@ -178,13 +178,13 @@ public class PC8801 {
             default:
                 main_color_sub_color = new int[] {7, 7};
             }
-            // 色の配置場所を奇数、偶数行目で変える
+            // Change where the colors are placed on odd and even rows
             if (((i / (WIDTH * 4)) & 1) == 0) {
                 main_color_sub_color = new int[] {main_color_sub_color[0], main_color_sub_color[1]};
             } else {
                 main_color_sub_color = new int[] {main_color_sub_color[1], main_color_sub_color[0]};
             }
-            // 対応するRGBデータを2px分代入
+            // Assign the corresponding RGB data for 2px
             replaced_data[j] = COLOR_PALLET[main_color_sub_color[0]][0];
             replaced_data[j + 1] = COLOR_PALLET[main_color_sub_color[0]][1];
             replaced_data[j + 2] = COLOR_PALLET[main_color_sub_color[0]][2];
@@ -195,7 +195,7 @@ public class PC8801 {
             i += 4;
             j += 4;
         }
-        // 高さ方向を倍に拡大
+        // Enlarge the height direction twofold
         int display_height = scaled_height * 2;
         byte[] dest = new byte[display_height * WIDTH * 4];
         i = 0;
@@ -218,14 +218,14 @@ public class PC8801 {
         return result;
     }
 
-    // 色の決定関数
+    // Function that determines the colors
     int[] calc_color(float hue) {
-        // 12色表現
+        // 12-color representation
         int h_dt = (int) (hue / 30f);
-        // 6色表現
+        // 6-color representation
         int h = (int) (hue / 60f);
         int sub_color = h_dt - h;
-        // 色の決定
+        // Determine the colors
         if (sub_color > 5) {
             return new int[] {h, sub_color - 6};
         } else {
@@ -233,7 +233,7 @@ public class PC8801 {
         }
     }
 
-    // 色空間、フォーマット変換
+    // Color space and format conversion
     public float[] rgba2hsva(byte[] src) {
         int len = src.length;
         float[] dest = new float[len];
@@ -243,10 +243,10 @@ public class PC8801 {
             float g = src[i + 1];
             float b = src[i + 2];
             float a = src[i + 3];
-            // 最小値
+            // Minimum value
             float min = r < g ? r : g;
             min = min < b ? min : b;
-            // 最大値
+            // Maximum value
             float max = r > g ? r : g;
             max = max > b ? max : b;
             float sat = (max - min) / max;

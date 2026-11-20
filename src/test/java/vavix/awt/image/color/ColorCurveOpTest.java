@@ -28,7 +28,7 @@ public class ColorCurveOpTest {
 
     /**
      *
-     * @see "http://www1.axfc.net/uploader/File/so/File_56252.zip" 疑似四色刷りファイル
+     * @see "http://www1.axfc.net/uploader/File/so/File_56252.zip" simulated four-color printing file
      */
     @Test
     public void test() throws Exception {

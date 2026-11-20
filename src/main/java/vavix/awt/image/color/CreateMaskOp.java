@@ -23,7 +23,7 @@ import java.awt.image.ColorModel;
  */
 public class CreateMaskOp implements BufferedImageOp {
 
-    /** マスク */
+    /** mask */
     private int argb;
 
     /**
@@ -39,7 +39,7 @@ public class CreateMaskOp implements BufferedImageOp {
     }
 
     /**
-     * マスクは今のところ {@link #argb} が #ffffff で、そうでないところが #000000 固定
+     * for now the mask is fixed: #ffffff at {@link #argb}, #000000 everywhere else
      * @param src should be indexed color model
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */

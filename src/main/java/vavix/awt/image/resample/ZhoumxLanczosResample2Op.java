@@ -10,7 +10,7 @@ import java.awt.image.ColorModel;
 
 
 /**
- * AreaAverage よりちょっとマシ
+ * slightly better than AreaAverage
  * 
  * @see "http://mxsoftware20071114144427.javaeye.com/blog/251089"
  */

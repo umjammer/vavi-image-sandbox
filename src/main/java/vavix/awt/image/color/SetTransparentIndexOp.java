@@ -18,14 +18,14 @@ import java.awt.image.WritableRaster;
 
 
 /**
- * これもそう、これくらい持っとけよ。
+ * same here, you ought to have at least this much.
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 060616 nsano initial version <br>
  */
 public class SetTransparentIndexOp implements BufferedImageOp {
 
-    /** 透明色 */
+    /** transparent color */
     private int r, g, b;
 
     /**

@@ -27,12 +27,12 @@ public class JpegFile {
 
     /** */
     private static final Map<Integer, String> markers = new HashMap<Integer, String>() {{
-        put(0x01, "TEM"); // テンポラリ・マーカ (算術圧縮)
-        put(0xc0, "SOF0"); // 標準DCT圧縮
-        put(0xc1, "SOF1"); // プログレッシブ DCT 圧縮
+        put(0x01, "TEM"); // temporary marker (arithmetic coding)
+        put(0xc0, "SOF0"); // baseline DCT compression
+        put(0xc1, "SOF1"); // progressive DCT compression
         put(0xc2, "SOF2"); 
         put(0xc3, "SOF3"); 
-        put(0xc4, "DHT"); // DCTで算出された値のエンコード用に作られたハフマンテーブルの情報 
+        put(0xc4, "DHT"); // information of the Huffman table made for encoding values computed by DCT 
         put(0xc5, "SOF5"); 
         put(0xc6, "SOF6"); 
         put(0xc7, "SOF7"); 
@@ -47,20 +47,20 @@ public class JpegFile {
 //      put(0xd8, "SOI"); 
 //      put(0xd9, "EOI"); 
 //      put(0xda, "SOS"); // Start of Scan (Required)
-        put(0xdb, "DQT"); // 量子化テーブル定義 (Required)
-        put(0xdc, "DNL"); // ライン数定義
-        put(0xdd, "DRI"); // イメージのリスタート間隔を定義する (Option)
-        put(0xde, "DHP"); // ハフマン・テーブルの定義
-        put(0xdf, "EXP"); // エクスパンド・セグメント
-        put(0xe0, "APP0"); // 解像度情報など (Option)
-        put(0xe1, "APP1"); // アプリケーション・マーカー・セグメント (Option)
+        put(0xdb, "DQT"); // quantization table definition (Required)
+        put(0xdc, "DNL"); // number of lines definition
+        put(0xdd, "DRI"); // defines the restart interval of the image (Option)
+        put(0xde, "DHP"); // Huffman table definition
+        put(0xdf, "EXP"); // expand segment
+        put(0xe0, "APP0"); // resolution information etc. (Option)
+        put(0xe1, "APP1"); // application marker segment (Option)
         put(0xe2, "APP2"); // (Option)
         put(0xee, "APP14"); // (Option)
         put(0xef, "APP15"); // (Option)
-        put(0xf0, "JPG0"); // JPEG 拡張用に予約
+        put(0xf0, "JPG0"); // reserved for JPEG extensions
         put(0xf1, "APP1"); //
         put(0xfd, "JPG13"); //
-        put(0xfe, "COM"); // コメント・マーカー (Option)
+        put(0xfe, "COM"); // comment marker (Option)
     }};
 
     public JpegFile(InputStream is) throws IOException {
@@ -107,7 +107,7 @@ end:
 System.err.printf("rest: %d bytes\n", dis.available());
 System.err.printf("data: %d bytes\n", baos.size());
                         break end;
-                    case 0xd0: // RSTm リスタート・マーカー (Option)
+                    case 0xd0: // RSTm restart marker (Option)
                     case 0xd1:
                     case 0xd2:
                     case 0xd3:

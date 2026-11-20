@@ -16,13 +16,13 @@ import java.util.Arrays;
 
 
 /**
- * 全然キレくないやんけ！
+ * not sharp at all!
  *
  * @see "http://www7a.biglobe.ne.jp/~fairytale/article/program/graphics.html#lanczos"
  */
 public class HexeReinLanczosResampleOp implements BufferedImageOp {
 
-    /** N値 */
+    /** N value */
     private int n;
     /** */
     private double scale;
@@ -56,24 +56,24 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
 
                 int color = 0;
 
-                // ランツォシュの処理範囲
+                // Lanczos processing range
                 if (xBase >= nx && xBase < src.getWidth() - n && yBase >= nx && yBase < src.getHeight() - n) {
                     double[] color_element = new double[3];
                     Arrays.fill(color_element, 0.0);
 
                     double w_total = 0.0;
 
-                    // 周辺(a*2)^2画素を取得して処理
+                    // get and process the surrounding (a*2)^2 pixels
                     for (int i = -nx; i <= n; i++) {
                         for (int j = -nx; j <= n; j++) {
                             int xCurrent = xBase + i;
                             int yCurrent = yBase + j;
 
-                            // 距離決定
+                            // determine distance
                             double distX = Math.abs(xCurrent - x0);
                             double distY = Math.abs(yCurrent - y0);
 
-                            // 重み付け
+                            // weighting
                             double weight = 0.0;
 
                             if (distX == 0.0) {
@@ -93,7 +93,7 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
                                 continue;
                             }
 
-                            // 画素取得
+                            // get pixel
                             int color_process = src.getRGB(xCurrent, yCurrent);
 
                             for (int k = 0; k < 3; k++) {

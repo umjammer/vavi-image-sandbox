@@ -36,13 +36,13 @@ public class DQT extends Segment {
 
             DataInputStream dis = new DataInputStream(new ByteArrayInputStream(data));
             int pq_tq = dis.readUnsignedByte();
-            sb.append("    Pq: "); // 量子化テーブル精度 0: 8bit, 1: 16bit 通常8bit
+            sb.append("    Pq: "); // quantization table precision 0: 8bit, 1: 16bit, usually 8bit
             sb.append((pq_tq & 0xf0) >> 4);
             sb.append('\n');
-            sb.append("    Tq: "); // 量子化テーブル番号 0 から 3 までのいずれか
+            sb.append("    Tq: "); // quantization table number, one of 0 to 3
             sb.append(pq_tq & 0x0f);
             sb.append('\n');
-            sb.append(StringUtil.getDump(data, 1, data.length - 1)); // 量子化テーブル 64 個の量子化係数が記録される
+            sb.append(StringUtil.getDump(data, 1, data.length - 1)); // quantization table, 64 quantization coefficients are recorded
 
             return sb.toString();
         } catch (IOException e) {

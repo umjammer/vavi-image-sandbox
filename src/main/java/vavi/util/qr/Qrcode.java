@@ -70,10 +70,10 @@ public class Qrcode {
     private String structureAppendOriginalData;
 
     /**
-     * デフォルト値で QR コードジェネレータを作成します。
-     * <li>エラー訂正レベル ... 'M'
-     * <li>エンコーディング ... バイトモード
-     * <li>バージョン ... 自動設定
+     * Creates a QR code generator with default values.
+     * <li>error correction level ... 'M'
+     * <li>encoding ... byte mode
+     * <li>version ... set automatically
      */
     public Qrcode() {
         errorCorrectionLevel = ERROR_CORRECTION_LEVEL_M;
@@ -87,32 +87,32 @@ public class Qrcode {
     }
 
     /**
-     * エラー訂正レベルを設定します。
-     * @param errorCorrectionLevel エラー訂正レベル('L', 'M', 'Q', 'H')
+     * Sets the error correction level.
+     * @param errorCorrectionLevel error correction level ('L', 'M', 'Q', 'H')
      */
     public void setErrorCorrectionLevel(char errorCorrectionLevel) {
         this.errorCorrectionLevel = errorCorrectionLevel;
     }
 
     /**
-     * エラー訂正レベルを取得します。
-     * @return エラー訂正レベル('L', 'M', 'Q', 'H')
+     * Gets the error correction level.
+     * @return error correction level ('L', 'M', 'Q', 'H')
      */
     public char getErrorCorrectionLevel() {
         return errorCorrectionLevel;
     }
 
     /**
-     * バージョンを取得します。
-     * @return バージョン 0 から 40 の整数、0 の場合は自動設定
+     * Gets the version.
+     * @return version, an integer from 0 to 40; 0 means set automatically
      */
     public int getVersion() {
         return version;
     }
 
     /**
-     * バージョンを設定します。
-     * @param version  0 から 40 の整数、 0 を設定すると自動設定
+     * Sets the version.
+     * @param version  an integer from 0 to 40; setting 0 means set automatically
      */
     public void setVersion(int version) {
         if (version >= 0 && version <= 40) {
@@ -121,25 +121,25 @@ public class Qrcode {
     }
 
     /**
-     * エンコードモードを設定します。
-     * 'N': 数字モード  'A': 英数字モード　その他: byte モード
-     * @param encoding エンコードモード('N', 'A' or other)
+     * Sets the encoding mode.
+     * 'N': numeric mode  'A': alphanumeric mode  other: byte mode
+     * @param encoding encoding mode ('N', 'A' or other)
      */
     public void setEncoding(char encoding) {
         this.encoding = encoding;
     }
 
     /**
-     * エンコードモードを取得します。
-     * @return エンコードモード ('N', 'A' or other)
+     * Gets the encoding mode.
+     * @return encoding mode ('N', 'A' or other)
      */
     public char getEncoding() {
         return encoding;
     }
 
     /**
-     * 連結関連のメソッドです。
-     * (試験導入)
+     * Methods related to concatenation.
+     * (experimental)
      */
     public void setStructureAppend(int m, int n, int p) {
         if (n > 1 && n <= 16 && m > 0 && m <= 16 && p >= 0 && p <= 255) {
@@ -150,8 +150,8 @@ public class Qrcode {
     }
 
     /**
-     * 連結に用いるパリティを算出します。
-     * (試験導入)
+     * Calculates the parity used for concatenation.
+     * (experimental)
      */
     public int calculateStructureAppendParity(byte[] originalData) {
         int originalDataLength;
@@ -172,28 +172,28 @@ public class Qrcode {
         return structureAppendParity;
     }
 
-    /** 英数字モード */
+    /** alphanumeric mode */
     private static final int[] codeWordNumPlusA = {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2,
         2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4,
         4, 4, 4, 4, 4, 4, 4, 4, 4
     };
 
-    /** 数字モード */
+    /** numeric mode */
     private static final int[] codeWordNumPlusN = {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2,
         2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4,
         4, 4, 4, 4, 4, 4, 4, 4, 4
     };
 
-    /** バイトモード */
+    /** byte mode */
     private static final int[] codeWordNumPlusDefault = {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8,
         8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
         8, 8, 8, 8, 8, 8, 8, 8, 8
     };
 
-    /** 空値 */
+    /** empty value */
     private static final boolean[][] nullResult = {
         { false }
     };
@@ -300,10 +300,10 @@ public class Qrcode {
     };
 
     /**
-     * 与えられたデータ列からQR コードエンコードデータを
-     * boolean 二次元配列で返します。
-     * @param qrcodeData エンコードするデータ
-     * @return QR コードエンコードデータ
+     * QR code encoded data created from the given data sequence
+     * is returned as a boolean two-dimensional array.
+     * @param qrcodeData data to be encoded
+     * @return QR code encoded data
      */
     public boolean[][] toQrcode(byte[] qrcodeData) {
         int dataLength;

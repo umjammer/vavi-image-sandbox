@@ -24,11 +24,11 @@ import java.awt.image.IndexColorModel;
  */
 public class MaskAsTransparentIndexOp implements BufferedImageOp {
 
-    /** マスク */
+    /** mask */
     private BufferedImage maskImage;
 
     /**
-     * マスクは今のところ #ffffff が透明で、そうでないところが #000000 固定
+     * for now #ffffff in the mask is transparent and #000000 everywhere else, fixed
      * TODO hints
      */
     public MaskAsTransparentIndexOp(BufferedImage maskImage) {

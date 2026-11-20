@@ -35,7 +35,7 @@ public class MyFrame2  extends JFrame implements GLEventListener {
     }
 
     public static void main(String[] args) {
-        // TODO 自動生成されたメソッド・スタブ
+        // TODO auto-generated method stub
         MyFrame2 myframe = new MyFrame2("材質カラー");
         myframe.setLocationRelativeTo(null);
         myframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

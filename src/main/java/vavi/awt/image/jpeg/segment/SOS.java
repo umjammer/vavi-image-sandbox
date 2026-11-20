@@ -35,35 +35,35 @@ public class SOS extends Segment {
 
             DataInputStream dis = new DataInputStream(new ByteArrayInputStream(data));
             int nsCount = dis.readUnsignedByte();
-            sb.append("  Ns: "); // 成分数
+            sb.append("  Ns: "); // number of components
             sb.append(nsCount);
             sb.append('\n');
             for (int i = 0; i < nsCount; i++) {
                 int cs = dis.readUnsignedByte();
-                sb.append("    Cs" + (i + 1) + ": "); // 成分ID
+                sb.append("    Cs" + (i + 1) + ": "); // component ID
                 sb.append(cs);
                 sb.append('\n');
                 int td_ta = dis.readUnsignedByte();
-                sb.append("    Ta" + (i + 1) + ": "); // DC 成分ハフマンテーブル番号
+                sb.append("    Ta" + (i + 1) + ": "); // DC component Huffman table number
                 sb.append((td_ta & 0xf0) >> 4);
                 sb.append('\n');
-                sb.append("    Td" + (i + 1) + ": "); // AC 成分ハフマンテーブル番号
+                sb.append("    Td" + (i + 1) + ": "); // AC component Huffman table number
                 sb.append(td_ta & 0x0f);
                 sb.append('\n');
             }
             int ss = dis.readUnsignedByte();
-            sb.append("    Ss: "); // 量子化係数開始番号
+            sb.append("    Ss: "); // quantized coefficient start number
             sb.append(ss);
             sb.append('\n');
             int se = dis.readUnsignedByte();
-            sb.append("    Se: "); // 量子化係数終了番号
+            sb.append("    Se: "); // quantized coefficient end number
             sb.append(se);
             sb.append('\n');
             int a = dis.readUnsignedByte();
-            sb.append("    Ah: "); // 前回のスキャンの係数値分割シフト量 (最初のスキャンは 0)
+            sb.append("    Ah: "); // shift of coefficient value splitting from the previous scan (0 for the first scan)
             sb.append((a & 0xf0) >> 4);
             sb.append('\n');
-            sb.append("    Al: "); // 係数値分割シフト量 (最後のスキャンは 0)
+            sb.append("    Al: "); // shift of coefficient value splitting (0 for the last scan)
             sb.append(a & 0x0f);
             sb.append('\n');
 

@@ -38,49 +38,49 @@ public class JpegEncoder {
         int image_height = 0;
         int image_width = 0;
 
-        // DIB情報
+        // DIB information
 //        image_width = *(long *)(dib + 4);
 //        image_height = *(long *)(dib + 8) ;
 
-        // 24 bit カラーに変換
+        // convert to 24 bit color
 //        new_dib = bmp_convert_dib_24color(dib);
         if (new_dib == null)
             return false;
         dib = new_dib;
 
-        // JPEG圧縮オブジェクトを割り当てて、初期化
+        // allocate and initialize the JPEG compression object
         cinfo.err = jpegLibrary.jpeg_std_error(jerr.getPointer());
         jpegLibrary.jpeg_create_compress(cinfo.getPointer());
 
         jpegLibrary.jpeg_stdio_dest(cinfo.getPointer(), /* fp */null);
 
-        // 圧縮用のパラメータを設定
-        cinfo.image_width = image_width; // イメージのピクセル幅と高さ
+        // set parameters for compression
+        cinfo.image_width = image_width; // image width and height in pixels
         cinfo.image_height = image_height;
-        cinfo.input_components = 3; // ピクセル当たりの色
-        cinfo.in_color_space = JpegLibrary.jpeg_compress_struct.JCS_RGB; // カラースペース
+        cinfo.input_components = 3; // colors per pixel
+        cinfo.in_color_space = JpegLibrary.jpeg_compress_struct.JCS_RGB; // color space
 
-        // デフォルト圧縮パラメータを設定する
+        // set default compression parameters
         jpegLibrary.jpeg_set_defaults(cinfo.getPointer());
 
-        // 非デフォルトパラメータの設定
+        // set non-default parameters
         jpegLibrary.jpeg_set_quality(cinfo.getPointer(), quality, -1);
 
-        // Progression オプションを追加
+        // add Progression option
         if (progression)
             jpegLibrary.jpeg_simple_progression(cinfo.getPointer());
 
-        // 圧縮開始
+        // start compression
         jpegLibrary.jpeg_start_compress(cinfo.getPointer(), -1);
 
         row_stride = image_width * 3; // JSAMPLEs per row in image_buffer
         image_buffer = new byte[row_stride];
-        bmp_row_bytes = (image_width * 3 + 3) / 4 * 4; // DWORD 境界
+        bmp_row_bytes = (image_width * 3 + 3) / 4 * 4; // DWORD boundary
         bmp_image = /* dib */40; // = sizeof(BITMAPINFOHEADER)
 
         i = image_height - 1;
         while (cinfo.next_scanline < cinfo.image_height) {
-            // BMP は格納形式が上下逆。
+            // BMP storage format is upside down.
             dest = 0/* image_buffer */;
             src = /* bmp_image */i * bmp_row_bytes;
             for (j = 0; j < image_width; j++) {
@@ -95,10 +95,10 @@ public class JpegEncoder {
             jpegLibrary.jpeg_write_scanlines(cinfo.getPointer(), null/* row_pointer */, 1);
         }
 
-        // 圧縮終了
+        // end compression
         jpegLibrary.jpeg_finish_compress(cinfo.getPointer());
 
-        // JPEG 圧縮オブジェクトの開放
+        // release the JPEG compression object
         jpegLibrary.jpeg_destroy_compress(cinfo.getPointer());
 
 //        free(image_buffer);

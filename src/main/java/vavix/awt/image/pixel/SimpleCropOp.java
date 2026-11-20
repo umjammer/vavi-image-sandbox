@@ -16,13 +16,13 @@ import java.awt.image.ColorModel;
 
 
 /**
- * Java のバカがイメージ切り抜きのまともなのを持っていないから...
+ * because the fools at Java never provided anything decent for image cropping...
  *
  * <ul>
- * <li> {@link BufferedImage#getSubimage(int, int, int, int)} は見かけだけ</li>
+ * <li> {@link BufferedImage#getSubimage(int, int, int, int)} is only for show</li>
  * <li> {@link java.awt.Graphics#drawImage(java.awt.Image, int, int, int, int, int, int, int, int, java.awt.image.ImageObserver)}
- *      はリサイズじゃないときにもリサイズのオペレーションが入るし</li>
- * <li> ImageCropFilter は Toolkit で Image にして draw すると、やっぱり Graphics#draw がカラー変換かけやがる</li>
+ *      performs a resizing operation even when it is not resizing</li>
+ * <li> ImageCropFilter: once turned into an Image via Toolkit and drawn, sure enough Graphics#draw goes and applies color conversion</li>
  * </ul>
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
@@ -42,10 +42,10 @@ public class SimpleCropOp implements BufferedImageOp {
 
     /**
      * TODO hints
-     * @param sx src に対する切り取る x
-     * @param sy src に対する切り取る y
-     * @param sw 切り取る幅
-     * @param sh 切り取る高さ
+     * @param sx x of the crop area in src
+     * @param sy y of the crop area in src
+     * @param sw crop width
+     * @param sh crop height
      */
     public SimpleCropOp(int sx, int sy, int sw, int sh) {
         this.sx = sx;

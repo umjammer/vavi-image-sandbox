@@ -25,7 +25,7 @@ import java.awt.image.IndexColorModel;
 public class CreateMaskIndexOp implements BufferedImageOp {
 
     /**
-     * マスクは今のところ {@link IndexColorModel#getTransparentPixel()} が #ffffff で、そうでないところが #000000 固定
+     * for now the mask is fixed: #ffffff at {@link IndexColorModel#getTransparentPixel()}, #000000 everywhere else
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
