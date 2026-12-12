@@ -46,6 +46,21 @@ abstract class BasicArray<T extends Primitive<T>> {
         }
     }
 
+    /** C++ value semantics: returns an independent copy of p */
+    protected T copyOf(T p) {
+        return p == null ? newContent() : newContent().operatorEqual(p);
+    }
+
+    private void fill() {
+        for (int i = 0; i < buf.length; i++)
+            buf[i] = newContent();
+    }
+
+    private void deepCopy(T[] src) {
+        for (int i = 0; i < sizeX * sizeY; i++)
+            buf[i] = copyOf(src[i]);
+    }
+
     public BasicArray(Class<T> clazz) {
         this.primitiveClass = clazz;
         sizeX = 0;
@@ -59,6 +74,7 @@ abstract class BasicArray<T extends Primitive<T>> {
         sizeX = sx;
         sizeY = sy;
         buf = (T[]) new Primitive[sizeX * sizeY];
+        fill();
     }
 
     @SuppressWarnings("unchecked")
@@ -67,14 +83,13 @@ abstract class BasicArray<T extends Primitive<T>> {
         sizeX = aSrc.sizeX;
         sizeY = aSrc.sizeY;
         buf = (T[]) new Primitive[sizeX * sizeY];
-
-        System.arraycopy(aSrc.buf, 0, buf, 0, sizeX * sizeY);
+        deepCopy(aSrc.buf);
     }
 
     public BasicArray<T> operatorEqual(Class<T> clazz, BasicArray<T> aSrc) {
         this.primitiveClass = clazz;
         changeSize(aSrc.sizeX, aSrc.sizeY);
-        System.arraycopy(aSrc.buf, 0, buf, 0, sizeX * sizeY);
+        deepCopy(aSrc.buf);
         return this;
     }
 
@@ -87,7 +102,7 @@ abstract class BasicArray<T extends Primitive<T>> {
     }
 
     public void set(int x, int y, T p) {
-        buf[x + y * sizeX] = p;
+        buf[x + y * sizeX] = copyOf(p);
     }
 
     public void add(int x, int y, T p) {
@@ -151,6 +166,7 @@ abstract class BasicArray<T extends Primitive<T>> {
         sizeX = sxNew;
         sizeY = syNew;
         buf = (T[]) new Primitive[sizeX * sizeY];
+        fill();
     }
 
     public void copyFromArray(BasicArray<T> srcArr, int srcX, int srcY) {
@@ -171,20 +187,20 @@ abstract class BasicArray<T extends Primitive<T>> {
                 src += sx;
             // while dst outside: write src-edge-pixel
             while (sx < 0 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
 
             while (sx < srcArr.sizeX - 1 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src++];
+                dst[dstP++] = copyOf(srcArr.buf[src++]);
                 x++;
                 sx++;
             }
 
             // while dst outside: write src-edge-pixel
             while (x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
@@ -200,20 +216,20 @@ abstract class BasicArray<T extends Primitive<T>> {
                 src += sx;
             // while dst outside: write src-edge-pixel
             while (sx < 0 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
 
             while (sx < srcArr.sizeX - 1 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src++];
+                dst[dstP++] = copyOf(srcArr.buf[src++]);
                 x++;
                 sx++;
             }
 
             // while dst outside: write src-edge-pixel
             while (x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
@@ -230,20 +246,20 @@ abstract class BasicArray<T extends Primitive<T>> {
                 src += sx;
             // while dst outside: write src-edge-pixel
             while (sx < 0 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
 
             while (sx < srcArr.sizeX - 1 && x < sizeX) {
-                dst[dstP++] = srcArr.buf[src++];
+                dst[dstP++] = copyOf(srcArr.buf[src++]);
                 x++;
                 sx++;
             }
 
             // while dst outside: write src-edge-pixel
             while (x < sizeX) {
-                dst[dstP++] = srcArr.buf[src];
+                dst[dstP++] = copyOf(srcArr.buf[src]);
                 x++;
                 sx++;
             }
@@ -267,14 +283,32 @@ abstract class BasicArray<T extends Primitive<T>> {
         }
     }
 
+    /**
+     * creates an array of the same class as this.
+     * a generic array class (without a fixed element type) may declare constructors
+     * taking the element class as the first argument, those are preferred.
+     */
     @SuppressWarnings("unchecked")
     @SafeVarargs
     private <X extends BasicArray<T>> X newInstance(TnA<?>... tna) {
+        Class<X> c = (Class<X>) getClass();
+        Class<?>[] types = Arrays.stream(tna).map(a -> a.type).toArray(Class[]::new);
+        Object[] args = Arrays.stream(tna).map(a -> a.arg).toArray(Object[]::new);
         try {
-            return ((Class<X>) getClass()).getConstructor(Arrays.stream(tna).map(a -> a.type).toArray(Class[]::new))
-                    .newInstance(Arrays.stream(tna).map(a -> a.arg).toArray(Object[]::new));
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
-                | NoSuchMethodException | SecurityException e) {
+            Class<?>[] typesWithClass = new Class<?>[types.length + 1];
+            typesWithClass[0] = Class.class;
+            System.arraycopy(types, 0, typesWithClass, 1, types.length);
+            Object[] argsWithClass = new Object[args.length + 1];
+            argsWithClass[0] = primitiveClass;
+            System.arraycopy(args, 0, argsWithClass, 1, args.length);
+            return c.getConstructor(typesWithClass).newInstance(argsWithClass);
+        } catch (NoSuchMethodException e) {
+            try {
+                return c.getConstructor(types).newInstance(args);
+            } catch (ReflectiveOperationException f) {
+                throw new IllegalStateException(f);
+            }
+        } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
     }
@@ -415,8 +449,8 @@ abstract class BasicArray<T extends Primitive<T>> {
         if (sizeYNew <= 0)
             sizeYNew = 1;
 
-        float scaleX = (sizeX) / (sizeXNew);
-        float scaleY = (sizeY) / (sizeYNew);
+        float scaleX = (float) sizeX / sizeXNew;
+        float scaleY = (float) sizeY / sizeYNew;
 //System.err.println(" < " + scaleX + " " + scaleY + " > ");
         int x, y, xSrc;
         float floorX, ffx, ffy;
@@ -512,7 +546,7 @@ abstract class BasicArray<T extends Primitive<T>> {
             for (int x = 1; x < sizeX - 1; x++) {
                 T pSmooth = get(x - 1, y - 1).operatorPlus(get(x, y - 1).operatorMultiply(2.0f)).operatorPlus(get(x + 1, y - 1));
                 pSmooth = pSmooth.operatorPlusEqual(get(x - 1, y).operatorPlus(get(x, y).operatorMultiply(2.0f))
-                        .operatorPlus(get(x + 1, y))).operatorMultiply(2.0f);
+                        .operatorPlus(get(x + 1, y)).operatorMultiply(2.0f));
                 pSmooth = pSmooth.operatorPlusEqual(get(x - 1, y + 1).operatorPlus(get(x, y + 1).operatorMultiply(2.0f))
                         .operatorPlus(get(x + 1, y + 1)));
                 pSmooth = pSmooth.operatorMultiplyEqual(0.0625f);
@@ -547,10 +581,10 @@ abstract class BasicArray<T extends Primitive<T>> {
     }
 
     public <X extends BasicArray<T>> void sharpen(float f) {
-        X src = newInstance(new TnA<>(BasicArray.class, this));
-
         if (f == 0.0)
             return;
+
+        X src = newInstance(new TnA<>(BasicArray.class, this));
 
         for (int y = 1; y < sizeY - 1; y++) {
             for (int x = 1; x < sizeX - 1; x++) {
@@ -577,7 +611,7 @@ abstract class BasicArray<T extends Primitive<T>> {
                         .operatorPlus(src.get(x + 1, y - 1));
                 pSmooth = pSmooth.operatorPlusEqual(src.get(x - 1, y)
                         .operatorPlus(src.get(x, y).operatorMultiply(2.0f))
-                        .operatorPlus(src.get(x + 1, y))).operatorMultiply(2.0f);
+                        .operatorPlus(src.get(x + 1, y)).operatorMultiply(2.0f));
                 pSmooth = pSmooth.operatorPlusEqual(src.get(x - 1, y + 1)
                         .operatorPlus(src.get(x, y + 1).operatorMultiply(2.0f))
                         .operatorPlus(src.get(x + 1, y + 1)));

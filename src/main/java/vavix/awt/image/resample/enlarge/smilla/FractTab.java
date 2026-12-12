@@ -53,6 +53,7 @@ class FractTab {
         scaleF = sF;
         invScaleF = 1.0f / sF;
 
+        randG = new RandGen();
         randTab = new int[RandTabLen];
         createRandTab();
         createTab();

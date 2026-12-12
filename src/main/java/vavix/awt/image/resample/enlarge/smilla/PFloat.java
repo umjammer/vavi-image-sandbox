@@ -65,13 +65,12 @@ class PFloat implements Primitive<PFloat> {
 
     @Override
     public PFloat operatorPlus(PFloat p) {
-        return p.operatorPlusEqual(this);
+        return new PFloat(x + p.x);
     }
 
     @Override
     public PFloat operatorMinus(PFloat p) {
-        p.x = x - p.x;
-        return p;
+        return new PFloat(x - p.x);
     }
 
     @Override
@@ -138,8 +137,7 @@ class PFloat implements Primitive<PFloat> {
 
     @Override
     public PFloat operatorMultiply(float a, PFloat p) {
-        p.operatorMultiplyEqual(a);
-        return p;
+        return p.operatorMultiply(a);
     }
 
     public String toString() {

@@ -73,14 +73,12 @@ public class Point2 implements Primitive<Point2> {
 
     @Override
     public Point2 operatorPlus(Point2 p) {
-        return p.operatorPlusEqual(this);
+        return new Point2(x + p.x, y + p.y);
     }
 
     @Override
     public Point2 operatorMinus(Point2 p) {
-        p.x = x - p.x;
-        p.y = y - p.y;
-        return p;
+        return new Point2(x - p.x, y - p.y);
     }
 
     @Override
@@ -191,7 +189,6 @@ public class Point2 implements Primitive<Point2> {
 
     @Override
     public Point2 operatorMultiply(float a, Point2 p) {
-        p = p.operatorMultiplyEqual(a);
-        return p;
+        return p.operatorMultiply(a);
     }
 }

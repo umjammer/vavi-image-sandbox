@@ -28,7 +28,7 @@ package vavix.awt.image.resample.enlarge.smilla;
  * @version 0.00 2010/09/14 nsano initial version <br>
  */
 public class Point implements Primitive<Point> {
-    private float x, y, z;
+    float x, y, z;
 
     public Point() {
         x = y = z = 0.0f;
@@ -78,15 +78,12 @@ public class Point implements Primitive<Point> {
 
     @Override
     public Point operatorPlus(Point p) {
-        return p.operatorPlusEqual(this);
+        return new Point(x + p.x, y + p.y, z + p.z);
     }
 
     @Override
     public Point operatorMinus(Point p) {
-        p.x = x - p.x;
-        p.y = y - p.y;
-        p.z = z - p.z;
-        return p;
+        return new Point(x - p.x, y - p.y, z - p.z);
     }
 
     @Override
@@ -189,7 +186,6 @@ public class Point implements Primitive<Point> {
 
     @Override
     public Point operatorMultiply(float a, Point p) {
-        p = p.operatorMultiplyEqual(a);
-        return p;
+        return p.operatorMultiply(a);
     }
 }
