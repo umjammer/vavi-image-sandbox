@@ -15,12 +15,12 @@ import vavi.imageio.IIOUtil;
 
 
 /**
- * Jpeg_simd. (JPEG SIMD)
+ * Jpeg_turbo. (libjpeg-turbo)
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 2009/05/26 nsano initial version <br>
  */
-public class Jpeg_simd {
+public class Jpeg_turbo {
 
     /**
      * @param args input
@@ -29,7 +29,7 @@ public class Jpeg_simd {
         File file = new File(args[0]);
         BufferedImage image = ImageIO.read(file);
 
-        ImageWriter iw = IIOUtil.getImageWriter("JPEG", "vavix.imageio.jpeg.JPEGImageWriter");
+        ImageWriter iw = IIOUtil.getImageWriter("JPEG", "vavix.imageio.turbojpeg.TurboJpegImageWriter");
 
         OutputStream os = Files.newOutputStream(Paths.get(args[1]));
         ImageOutputStream ios = ImageIO.createImageOutputStream(os);

@@ -13,7 +13,7 @@
 
 #### formats
 
-  * jpeg (simd) (WIP)
+  * jpeg (simd, [libjpeg-turbo](https://libjpeg-turbo.org/) via jna, needs libturbojpeg >= 3.0)
   * qrcode
   * barcode
   * heif/avif
