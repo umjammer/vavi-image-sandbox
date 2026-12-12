@@ -34,11 +34,13 @@ public class JTransFrame extends JFrame {
     public JTransFrame(BufferedImage image) {
 
         addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseReleased(MouseEvent e) {
                 Component c = e.getComponent();
                 point = c.getLocation();
                 c.setLocation(point);
             }
+            @Override
             public void mousePressed(MouseEvent e) {
                 start = e.getPoint();
                 point = e.getPoint();
@@ -46,6 +48,7 @@ public class JTransFrame extends JFrame {
         });
 
         addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
             public void mouseDragged(MouseEvent e) {
                 Component c = e.getComponent();
                 point = c.getLocation(point);
@@ -56,6 +59,7 @@ public class JTransFrame extends JFrame {
         });
 
         JPanel panel = new JPanel() {
+            @Override
             public void paintComponent(Graphics g) {
                 g.drawImage(image, 0, 0, this);
             }

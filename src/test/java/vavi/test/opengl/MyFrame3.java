@@ -28,7 +28,8 @@ import javax.swing.JFrame;
 
 public class MyFrame3  extends JFrame implements GLEventListener {
 
-    int width, height;
+    final int width;
+    final int height;
 
     public MyFrame3(String title){
         GLCapabilities caps = new GLCapabilities();
@@ -53,6 +54,7 @@ public class MyFrame3  extends JFrame implements GLEventListener {
 
     static BufferedImage bufferedImage;
 
+    @Override
     public void init(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
 
@@ -84,14 +86,14 @@ public class MyFrame3  extends JFrame implements GLEventListener {
                       getImageBuffer());
     }
 
-    ColorModel glAlphaColorModel = new ComponentColorModel(ColorSpace.getInstance(ColorSpace.CS_sRGB),
+    final ColorModel glAlphaColorModel = new ComponentColorModel(ColorSpace.getInstance(ColorSpace.CS_sRGB),
                                                 new int[] {8,8,8,8},
                                                 true,
                                                 false,
                                                 ComponentColorModel.TRANSLUCENT,
                                                 DataBuffer.TYPE_BYTE);
 
-    ColorModel glColorModel = new ComponentColorModel(ColorSpace.getInstance(ColorSpace.CS_sRGB),
+    final ColorModel glColorModel = new ComponentColorModel(ColorSpace.getInstance(ColorSpace.CS_sRGB),
                                                 new int[] {8,8,8,0},
                                                 false,
                                                 false,
@@ -147,6 +149,7 @@ public class MyFrame3  extends JFrame implements GLEventListener {
 
     int textureID;
 
+    @Override
     public void display(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
 
@@ -185,11 +188,13 @@ public class MyFrame3  extends JFrame implements GLEventListener {
         gl.glFlush();
     }
 
+    @Override
     public void displayChanged(GLAutoDrawable drawable, boolean modeChanged,
-            boolean deviceChanged){
+                               boolean deviceChanged){
 
     }
 
+    @Override
     public void reshape(GLAutoDrawable drawable, int x, int y, int w, int h){
         GL gl = drawable.getGL();
 

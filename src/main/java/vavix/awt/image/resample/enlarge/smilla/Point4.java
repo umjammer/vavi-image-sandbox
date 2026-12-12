@@ -45,6 +45,7 @@ public class Point4 implements Primitive<Point4> {
         w = w0;
     }
 
+    @Override
     public Point4 operatorEqual(Point4 p) {
         x = p.x;
         y = p.y;
@@ -53,6 +54,7 @@ public class Point4 implements Primitive<Point4> {
         return this;
     }
 
+    @Override
     public Point4 operatorPlusEqual(Point4 p) {
         x += p.x;
         y += p.y;
@@ -61,6 +63,7 @@ public class Point4 implements Primitive<Point4> {
         return this;
     }
 
+    @Override
     public Point4 operatorMinusEqual(Point4 p) {
         x -= p.x;
         y -= p.y;
@@ -69,6 +72,7 @@ public class Point4 implements Primitive<Point4> {
         return this;
     }
 
+    @Override
     public Point4 operatorMultiplyEqual(float a) {
         x *= a;
         y *= a;
@@ -77,10 +81,12 @@ public class Point4 implements Primitive<Point4> {
         return this;
     }
 
+    @Override
     public Point4 operatorPlus(Point4 p) {
         return p.operatorPlusEqual(this);
     }
 
+    @Override
     public Point4 operatorMinus(Point4 p) {
         p.x = x - p.x;
         p.y = y - p.y;
@@ -89,28 +95,34 @@ public class Point4 implements Primitive<Point4> {
         return p;
     }
 
+    @Override
     public Point4 operatorMinus() {
         return new Point4(-x, -y, -z, -w);
     }
 
+    @Override
     public float operatorMultiply(Point4 p) {
         return x * p.x + y * p.y + z * p.z + w * p.w;
     }
 
+    @Override
     public Point4 operatorMultiply(float a) {
         return new Point4(x * a, y * a, z * a, w * a);
     }
 
+    @Override
     public boolean isZero() {
         return x == 0.0 && y == 0.0 && z == 0.0 && w == 0.0;
     }
 
+    @Override
     public Point4 normalized() {
         float d = (float) Math.sqrt(x * x + y * y + z * z + w * w);
         d = 1.0f / d;
         return new Point4(x * d, y * d, z * d, w * d);
     }
 
+    @Override
     public void normalize() {
         float d = (float) Math.sqrt(x * x + y * y + z * z + w * w);
         d = 1.0f / d;
@@ -120,14 +132,17 @@ public class Point4 implements Primitive<Point4> {
         w *= d;
     }
 
+    @Override
     public float norm() {
         return (float) Math.sqrt(x * x + y * y + z * z + w * w);
     }
 
+    @Override
     public float norm1() {
         return (float) (1.0 / 4.0) * (Math.abs(x) + Math.abs(y) + Math.abs(z) + Math.abs(w));
     }
 
+    @Override
     public void clip() {
         if (x < 0.0)
             x = 0.0f;
@@ -154,6 +169,7 @@ public class Point4 implements Primitive<Point4> {
         w = (float) (((col >> 24) & 255) * (1.0 / 255.0));
     }
 
+    @Override
     public void addMul(float a, Point4 p) {
         x += a * p.x;
         y += a * p.y;
@@ -161,6 +177,7 @@ public class Point4 implements Primitive<Point4> {
         w += a * p.w;
     }
 
+    @Override
     public void setZero() {
         x = y = z = w = 0.0f;
     }
@@ -182,6 +199,7 @@ public class Point4 implements Primitive<Point4> {
         return ll;
     }
 
+    @Override
     public Point4 operatorMultiply(float a, Point4 p) {
         p = p.operatorMultiplyEqual(a);
         return p;

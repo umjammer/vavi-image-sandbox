@@ -9,10 +9,10 @@ public class BinPacker {
 
     private int packSize;
     private int numPacked;
-    private List<Rect> rects = new ArrayList<>();
-    private List<Rect> packs = new ArrayList<>();
-    private List<Integer> roots = new ArrayList<>();
-    private List<List<Rect>> results = new ArrayList<>();
+    private final List<Rect> rects = new ArrayList<>();
+    private final List<Rect> packs = new ArrayList<>();
+    private final List<Integer> roots = new ArrayList<>();
+    private final List<List<Rect>> results = new ArrayList<>();
 
     /**
      * @param rects An array containing the width and height of each input rect
@@ -64,8 +64,8 @@ public class BinPacker {
             this.width = width;
             this.height = height;
         }
-        public int width;
-        public int height;
+        public final int width;
+        public final int height;
     }
 
     public static class Rect implements Comparable<Rect> {
@@ -74,7 +74,7 @@ public class BinPacker {
         public int w;
         public int h;
         public int id;
-        private int[] children = new int[2];
+        private final int[] children = new int[2];
         public boolean rotated;
         private boolean packed;
 
@@ -113,10 +113,12 @@ public class BinPacker {
             rotated = !rotated;
         }
 
+        @Override
         public int compareTo(Rect rect) {
             return rect.getArea() - getArea();
         }
 
+        @Override
         public Object clone() {
             Rect rect = new Rect(x, y, w, h, id);
             rect.rotated = false;

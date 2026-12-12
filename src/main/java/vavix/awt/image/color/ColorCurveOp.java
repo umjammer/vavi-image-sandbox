@@ -45,9 +45,9 @@ public class ColorCurveOp implements BufferedImageOp {
     public static class Curves {
 
         /** */
-        private class CRMatrix {
+        private static class CRMatrix {
             /** */
-            float[][] data;
+            final float[][] data;
 
             /** */
             public CRMatrix() {
@@ -75,9 +75,9 @@ public class ColorCurveOp implements BufferedImageOp {
         }
 
         /** */
-        int[][][] points = new int[5][17][2];
+        final int[][][] points = new int[5][17][2];
         /** */
-        int[][] curve = new int[5][256];
+        final int[][] curve = new int[5][256];
 
         /** */
         void calculateCurve(int channel) {
@@ -117,17 +117,17 @@ public class ColorCurveOp implements BufferedImageOp {
         }
 
         /** */
-        private static final int round(float x) {
+        private static int round(float x) {
             return (int) (x + 0.5f);
         }
 
         /** */
-        private static final int clamp(float x, float l, float u) {
+        private static int clamp(float x, float l, float u) {
             return (int) ((x < l) ? l : (x > u) ? u : x);
         }
 
         /** */
-        private static final int clamp0255(float a) {
+        private static int clamp0255(float a) {
             return clamp(a, 0, 255);
         }
 
@@ -175,10 +175,10 @@ public class ColorCurveOp implements BufferedImageOp {
             tmp2.data[3][3] = 0;
 
             final CRMatrix basis = new CRMatrix(new float[][] {
-                { -0.5f, 1.5f, -1.5f, 0.5f },
-                { 1.0f, -2.5f, 2.0f, -0.5f },
-                { -0.5f, 0.0f, 0.5f, 0.0f },
-                { 0.0f, 1.0f, 0.0f, 0.0f }
+                    {-0.5f, 1.5f, -1.5f, 0.5f},
+                    {1.0f, -2.5f, 2.0f, -0.5f},
+                    {-0.5f, 0.0f, 0.5f, 0.0f},
+                    {0.0f, 1.0f, 0.0f, 0.0f}
             });
 
             // compose the basis and geometry matrices
@@ -383,7 +383,7 @@ System.err.printf("index: %d, value: %d\n", index[i][j], value[i][j]);
     }
 
     /** */
-    private Curves curves;
+    private final Curves curves;
 
     /** */
     public ColorCurveOp(Curves curves) {
@@ -395,6 +395,7 @@ System.err.printf("index: %d, value: %d\n", index[i][j], value[i][j]);
      * @param src RGB24 & RGB32 only!
      * @param dst
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -439,6 +440,7 @@ System.err.printf("index: %d, value: %d\n", index[i][j], value[i][j]);
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -449,11 +451,13 @@ System.err.printf("index: %d, value: %d\n", index[i][j], value[i][j]);
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -463,6 +467,7 @@ System.err.printf("index: %d, value: %d\n", index[i][j], value[i][j]);
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

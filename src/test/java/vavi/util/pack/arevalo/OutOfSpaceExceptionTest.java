@@ -26,8 +26,8 @@ import java.io.ObjectOutputStream;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 /** Unit Test for the OutOfSpaceException class */
@@ -70,7 +70,7 @@ public class OutOfSpaceExceptionTest {
         ObjectInputStream formatterIn = new ObjectInputStream(memoryIn);
         Object exception2 = formatterIn.readObject();
 
-        assertTrue(exception2 instanceof OutOfSpaceException);
+        assertInstanceOf(OutOfSpaceException.class, exception2);
         assertEquals(exception1.getMessage(), ((OutOfSpaceException) exception2).getMessage());
     }
 }

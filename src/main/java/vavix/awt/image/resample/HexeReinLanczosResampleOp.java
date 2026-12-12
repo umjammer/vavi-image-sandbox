@@ -23,9 +23,9 @@ import java.util.Arrays;
 public class HexeReinLanczosResampleOp implements BufferedImageOp {
 
     /** N value */
-    private int n;
+    private final int n;
     /** */
-    private double scale;
+    private final double scale;
 
     /** */
     public HexeReinLanczosResampleOp(double scale) {
@@ -39,6 +39,7 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -121,11 +122,13 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return src.getRaster().getBounds();
     }
 
     /* */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
 
         if (destCM == null) {
@@ -139,6 +142,7 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Float();
@@ -148,6 +152,7 @@ public class HexeReinLanczosResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

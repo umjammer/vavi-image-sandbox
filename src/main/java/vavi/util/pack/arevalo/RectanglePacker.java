@@ -84,8 +84,8 @@ public abstract class RectanglePacker {
     }
 
     /** Maximum allowed width of the packing area */
-    protected int packingAreaWidth;
+    protected final int packingAreaWidth;
 
     /** Maximum allowed height of the packing area */
-    protected int packingAreaHeight;
+    protected final int packingAreaHeight;
 }

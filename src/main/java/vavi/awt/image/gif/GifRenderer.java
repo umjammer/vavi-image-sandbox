@@ -35,11 +35,11 @@ public class GifRenderer implements AnimationRenderer {
     private static final Color color = new Color(0x00ffffff, true);
 
     /** rendered frame images */
-    private List<BufferedImage> images = new ArrayList<>();
+    private final List<BufferedImage> images = new ArrayList<>();
     /** the same index as {@link #images} */
-    private List<IIOMetadata> imageMetaDataList = new ArrayList<>();
+    private final List<IIOMetadata> imageMetaDataList = new ArrayList<>();
     /** the same index as {@link #images} */
-    private List<Rectangle> imageBoundsList = new ArrayList<>();
+    private final List<Rectangle> imageBoundsList = new ArrayList<>();
     /** the first image width */
     private int imageWidth = 0;
     /** the first image height */
@@ -48,7 +48,7 @@ public class GifRenderer implements AnimationRenderer {
     @Override
     public BufferedImage addFrame(BufferedImage image, IIOMetadata imageMetaData) {
 
-        if (images.size() == 0) {
+        if (images.isEmpty()) {
             imageWidth = image.getWidth();
             imageHeight = image.getHeight();
         }
@@ -71,7 +71,7 @@ public class GifRenderer implements AnimationRenderer {
         BufferedImage imageR = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB);
         Graphics2D graphicsR = imageR.createGraphics();
 
-        if (images.size() > 0) {
+        if (!images.isEmpty()) {
             IIOMetadataNode previousMetadataNode = (IIOMetadataNode) imageMetaDataList.get(imageMetaDataList.size() - 2).getAsTree(metaFormatName);
 
             IIOMetadataNode previousImageDescriptorNode = XmlUtil.getNode(previousMetadataNode, "ImageDescriptor");

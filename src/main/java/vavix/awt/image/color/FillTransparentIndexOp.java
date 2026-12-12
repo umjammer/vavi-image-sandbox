@@ -16,8 +16,6 @@ import java.awt.image.ColorModel;
 import java.awt.image.IndexColorModel;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,6 +57,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
      * @param src just use for size
      * @param dst currently, should not be set
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst != null) { // TODO implement
             throw new IllegalArgumentException("not implemented yet");
@@ -176,6 +175,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -186,11 +186,13 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -200,6 +202,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

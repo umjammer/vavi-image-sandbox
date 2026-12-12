@@ -87,13 +87,14 @@ System.err.println(args[0]);
         qualitySlider.setMinimum(5);
         qualitySlider.setValue(75);
         qualitySlider.addChangeListener(new ChangeListener() {
-            ImageWriter iwL;
-            ImageWriter iwR;
+            final ImageWriter iwL;
+            final ImageWriter iwR;
             {
                 // BUG? the JPEG ImageWriter does not seem to be Thread Safe
                 iwL = IIOUtil.getImageWriter("JPEG", classNameL);
                 iwR = IIOUtil.getImageWriter("JPEG", classNameR);
             }
+            @Override
             public void stateChanged(ChangeEvent event) {
                 JSlider source = (JSlider) event.getSource();
                 if (source.getValueIsAdjusting()) {

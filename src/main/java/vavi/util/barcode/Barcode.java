@@ -32,13 +32,13 @@ public class Barcode {
     private static final Logger logger = System.getLogger(Barcode.class.getName());
 
     /** */
-    private String value;
+    private final String value;
     /** */
-    private int dpi;
+    private final int dpi;
     /** */
-    private boolean bw;
+    private final boolean bw;
     /** */
-    private String symbol;
+    private final String symbol;
 
     /**
      * @param value only numeric allowed
@@ -80,7 +80,7 @@ logger.log(Level.DEBUG, "Grayscale image (8-bit) with anti-aliasing");
 logger.log(Level.DEBUG, value);
             return ImageIO.read(new ByteArrayInputStream(baos.toByteArray()));
         } catch (BarcodeException e) {
-            throw (IOException) new IOException(e);
+            throw new IOException(e);
         } catch (ConfigurationException e) {
             throw new IllegalStateException(e);
         }

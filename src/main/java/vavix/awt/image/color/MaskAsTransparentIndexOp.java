@@ -25,7 +25,7 @@ import java.awt.image.IndexColorModel;
 public class MaskAsTransparentIndexOp implements BufferedImageOp {
 
     /** mask */
-    private BufferedImage maskImage;
+    private final BufferedImage maskImage;
 
     /**
      * for now #ffffff in the mask is transparent and #000000 everywhere else, fixed
@@ -43,8 +43,9 @@ public class MaskAsTransparentIndexOp implements BufferedImageOp {
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      * @throws IllegalArgumentException src is not indexed color model image
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
-        if (!(src.getColorModel() instanceof IndexColorModel)) {
+        if (!(src.getColorModel() instanceof IndexColorModel icm)) {
             throw new IllegalArgumentException("not indexed color model image");
         }
 
@@ -52,7 +53,6 @@ public class MaskAsTransparentIndexOp implements BufferedImageOp {
             dst = createCompatibleDestImage(src, src.getColorModel());
         }
 
-        IndexColorModel icm = (IndexColorModel) src.getColorModel();
         int trans = icm.getTransparentPixel();
 
         int sw = src.getWidth();
@@ -75,6 +75,7 @@ public class MaskAsTransparentIndexOp implements BufferedImageOp {
     /**
      * @return always return B&W color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -85,11 +86,13 @@ public class MaskAsTransparentIndexOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -99,6 +102,7 @@ public class MaskAsTransparentIndexOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

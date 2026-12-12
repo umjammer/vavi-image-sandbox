@@ -58,12 +58,13 @@ public class BasicEnlargerTest {
         final BufferedImage dest = new BufferedImage(format.clipX1,
                                                      format.clipY1,
                                                      source.getType());
-        BasicEnlarger<?> be = new BasicEnlarger<PFloat>(PFloat.class, format, param) {
+        BasicEnlarger<?> be = new BasicEnlarger<>(PFloat.class, format, param) {
             @Override
             protected PFloat readSrcPixel(int srcX, int srcY) {
 //System.err.println(srcX + ", " + srcY + ": " + source.getRGB(srcX, srcY));
                 return new PFloat(source.getRGB(srcX, srcY));
             }
+
             @Override
             protected void writeDstPixel(PFloat p, int dstCX, int dstCY) {
                 dest.setRGB(dstCX, dstCY, (int) p.toF());
@@ -74,6 +75,7 @@ public class BasicEnlargerTest {
         //
 
         final JPanel panel = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 g.drawImage(dest, 0, 0, this);
             }

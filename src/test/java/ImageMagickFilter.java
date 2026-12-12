@@ -67,12 +67,12 @@ Debug.println("shutdownHook");
         }));
     }
 
-    Preferences prefs = Preferences.userNodeForPackage(ImageMagickFilter.class);
+    final Preferences prefs = Preferences.userNodeForPackage(ImageMagickFilter.class);
 
     JFrame frame;
     JPanel split;
 
-    MagickParams params = new MagickParams();
+    final MagickParams params = new MagickParams();
 
     BufferedImage image;
 
@@ -207,6 +207,7 @@ Debug.println("shutdownHook");
 
         frame = new JFrame();
         frame.addComponentListener(new ComponentAdapter() {
+            @Override
             public void componentResized(ComponentEvent event) {
                 updateView();
             }
@@ -227,6 +228,7 @@ Debug.println("shutdownHook");
 
     /** */
     public static class MyUpdater implements Updater<MagickParams> {
+        @Override
         public void update(MagickParams params) {
             if (app.image == null) {
 Debug.println("no image");
@@ -239,7 +241,7 @@ Debug.println("no image");
 
     @Components(updater = MyUpdater.class)
     public static class MagickParams {
-        String path = System.getProperty("ImageMagickFilter.path", "/usr/local/bin/");
+        final String path = System.getProperty("ImageMagickFilter.path", "/usr/local/bin/");
         @Component(name = "modulationSlider")
         int modulation = 100;
         @Component(name = "contrastSlider")
@@ -306,13 +308,14 @@ Debug.println("no image");
 
     /** */
     static class ImageMagickOp extends AbstractBufferedImageOp {
-        MagickParams params;
+        final MagickParams params;
         ImageMagickOp(MagickParams params) {
             this.params = params;
         }
         /**
          * @param dst not used
          */
+        @Override
         public BufferedImage filter(BufferedImage src, BufferedImage dst) {
             try {
                 //

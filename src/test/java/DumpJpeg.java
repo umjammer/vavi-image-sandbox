@@ -34,7 +34,7 @@ public class DumpJpeg {
     }
 
     /** */
-    static final Map<Integer, String> markers = new HashMap<Integer, String>() {{
+    static final Map<Integer, String> markers = new HashMap<>() {{
         put(0x01, "TEM"); // temporary marker (arithmetic coding)
         put(0xc0, "SOF0"); // baseline DCT compression
         put(0xc1, "SOF1"); // progressive DCT compression
@@ -154,9 +154,9 @@ System.err.printf("data: %d bytes\n", baos.size());
     }
 
     static class Segment {
-        String type;
-        int size;
-        byte[] data;
+        final String type;
+        final int size;
+        final byte[] data;
         Segment(String type) {
             this.type = type;
             this.size = 0;
@@ -252,18 +252,18 @@ System.err.printf("%-5s: format II : %5d\n", type, size + 2);
                     sb.append('\n');
                     for (int i = 0; i < samplingCount; i++) {
                         int article = dis.readUnsignedByte();
-                        sb.append("    C" + (i + 1) + ": "); // component ID
+                        sb.append("    C").append(i + 1).append(": "); // component ID
                         sb.append(article);
                         sb.append('\n');
                         int factor = dis.readUnsignedByte();
-                        sb.append("    H" + (i + 1) + ": "); // horizontal sampling value
+                        sb.append("    H").append(i + 1).append(": "); // horizontal sampling value
                         sb.append((factor & 0xf0) >> 4);
                         sb.append('\n');
-                        sb.append("    V" + (i + 1) + ": "); // vertical sampling value
+                        sb.append("    V").append(i + 1).append(": "); // vertical sampling value
                         sb.append(factor & 0x0f);
                         sb.append('\n');
                         int tableSelector = dis.readUnsignedByte();
-                        sb.append("    Tq" + (i + 1) + ": "); // corresponding quantization table number
+                        sb.append("    Tq").append(i + 1).append(": "); // corresponding quantization table number
                         sb.append(tableSelector);
                         sb.append('\n');
                     }
@@ -278,14 +278,14 @@ System.err.printf("%-5s: format II : %5d\n", type, size + 2);
                     sb.append('\n');
                     for (int i = 0; i < nsCount; i++) {
                         int cs = dis.readUnsignedByte();
-                        sb.append("    Cs" + (i + 1) + ": "); // component ID
+                        sb.append("    Cs").append(i + 1).append(": "); // component ID
                         sb.append(cs);
                         sb.append('\n');
                         int td_ta = dis.readUnsignedByte();
-                        sb.append("    Ta" + (i + 1) + ": "); // DC component Huffman table number
+                        sb.append("    Ta").append(i + 1).append(": "); // DC component Huffman table number
                         sb.append((td_ta & 0xf0) >> 4);
                         sb.append('\n');
-                        sb.append("    Td" + (i + 1) + ": "); // AC component Huffman table number
+                        sb.append("    Td").append(i + 1).append(": "); // AC component Huffman table number
                         sb.append(td_ta & 0x0f);
                         sb.append('\n');
                     }
@@ -340,7 +340,7 @@ System.err.printf("%-5s: format II : %5d\n", type, size + 2);
                     int c = 0;
                     for (int i = 0; i < 16; i++) {
                         l[i] = dis.readUnsignedByte();
-                        sb.append("    L" + (i + 1) + ": "); // Huffman table bit distribution counts
+                        sb.append("    L").append(i + 1).append(": "); // Huffman table bit distribution counts
                         sb.append(l[i]);
                         sb.append('\t');
                         for (int j = 0; j < Math.min(16, l[i]); j++) {

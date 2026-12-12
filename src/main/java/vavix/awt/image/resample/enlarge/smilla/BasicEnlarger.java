@@ -62,16 +62,21 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
     // srcBlock contains additional margins of borderPixels
     private BasicArray<T> srcBlock, dstBlock;
 
-    private float scaleFaktX, invScaleFaktX;
+    private final float scaleFaktX;
+    private final float invScaleFaktX;
 
-    private float scaleFaktY, invScaleFaktY;
+    private final float scaleFaktY;
+    private final float invScaleFaktY;
 
-    private int sizeX, sizeY;
+    private final int sizeX;
+    private final int sizeY;
 
-    private int sizeXDst, sizeYDst;
+    private final int sizeXDst;
+    private final int sizeYDst;
 
     // size of resulting image
-    private int outputWidth, outputHeight;
+    private final int outputWidth;
+    private final int outputHeight;
 
     // pos of cliprect within image ( generate black margins )
     private int offsetX, offsetY;
@@ -80,7 +85,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
     private int clipX0, clipX1, clipY0, clipY1;
 
     // if scaleF < 1.0: don't allocate blocks&tabs, only call ShrinkClip()
-    private boolean onlyShrinking;
+    private final boolean onlyShrinking;
 
     //
     // Parameters
@@ -129,7 +134,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     private int dstMaxBX, dstMaxBY; // clipped part of the current block
 
-    private RandGen randGen;
+    private final RandGen randGen;
 
     private FractTab fractTab; // used for deforming kernels
 
@@ -139,9 +144,9 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     private float[] invTab; // table for x . 1/x ( for inner loop )
 
-    private int[] smallToBigTabX; // tables for mapping small/dst-pixels to big/src-pixels
+    private final int[] smallToBigTabX; // tables for mapping small/dst-pixels to big/src-pixels
 
-    private int[] smallToBigTabY; //
+    private final int[] smallToBigTabY; //
 
     // Before Enlarging, calculate the importance of each BigPixel in Block
     //
@@ -176,39 +181,39 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     // Helper-Matrices containing values and weights of the current 5x5 BigPixels
     @SuppressWarnings("unchecked")
-    private T[] bigPixelColor = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelColor = (T[]) new Primitive[5 * 5];
 
-    private float[] bigPixelWeight = new float[5 * 5];
+    private final float[] bigPixelWeight = new float[5 * 5];
 
-    private float[] bigPixelIntensity = new float[5 * 5];
+    private final float[] bigPixelIntensity = new float[5 * 5];
 
     // increased weight near pixel-center dep. of d2L
-    private float[] bigPixelCenterW = new float[5 * 5];
+    private final float[] bigPixelCenterW = new float[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDX = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDX = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDY = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDY = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2X = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2X = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2Y = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2Y = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDXY = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDXY = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2L = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2L = (T[]) new Primitive[5 * 5];
 
     // for FractNoise: random kernel center pos & center val for fract deform kernels
-    private int[] bigPixelFractCX = new int[5 * 5];
+    private final int[] bigPixelFractCX = new int[5 * 5];
 
-    private int[] bigPixelFractCY = new int[5 * 5];
+    private final int[] bigPixelFractCY = new int[5 * 5];
 
-    private float[] bigPixelFractCVal = new float[5 * 5];
+    private final float[] bigPixelFractCVal = new float[5 * 5];
 
     private static class InternalArray<X extends Primitive<X>> extends BasicArray<X> {
         static Class primitiveClass;
@@ -269,8 +274,8 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         sizeDstBlock = Constants.blockLen;
         sizeSrcBlockX = (int) (invScaleFaktX * (sizeDstBlock) + 0.5) + 2 * Constants.srcBlockMargin;
         sizeSrcBlockY = (int) (invScaleFaktY * (sizeDstBlock) + 0.5) + 2 * Constants.srcBlockMargin;
-        srcBlock = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dstBlock = new InternalArray(sizeDstBlock, sizeDstBlock);
+        srcBlock = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        dstBlock = new InternalArray<>(sizeDstBlock, sizeDstBlock);
 
         baseWeights = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
         workMask = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
@@ -278,12 +283,12 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         baseIntensity = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
         workMaskDst = new MyArray(sizeDstBlock, sizeDstBlock);
 
-        dX = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dY = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2X = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2Y = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dXY = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2L = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
+        dX = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        dY = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        d2X = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        d2Y = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        dXY = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
+        d2L = new InternalArray<>(sizeSrcBlockX, sizeSrcBlockY);
 
         selectDiffTab = new float[Constants.diffTabLen];
         centerWeightTab = new float[Constants.diffTabLen];

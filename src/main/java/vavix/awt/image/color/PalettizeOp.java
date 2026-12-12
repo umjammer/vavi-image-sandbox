@@ -33,7 +33,7 @@ import java.util.Map;
 public class PalettizeOp implements BufferedImageOp {
 
     /** */
-    private int maxEntries;
+    private final int maxEntries;
 
     /**
      * TODO hints
@@ -50,6 +50,7 @@ public class PalettizeOp implements BufferedImageOp {
      * @param dst should not be set
      * @throws IllegalStateException when palette becomes too large
      */
+    @Override
     public BufferedImage filter(BufferedImage img, BufferedImage dst) {
 
         // Just because an image has a palette doesnt mean it has a good one
@@ -79,8 +80,7 @@ public class PalettizeOp implements BufferedImageOp {
         IndexColorModel icm = new IndexColorModel(bitCount, added.size(), cmap, 0, DataBuffer.TYPE_BYTE, null);
 
         // Check if generated palette matched original
-        if (img.getColorModel() instanceof IndexColorModel) {
-            IndexColorModel originalModel = (IndexColorModel) img.getColorModel();
+        if (img.getColorModel() instanceof IndexColorModel originalModel) {
             if (originalModel.getPixelSize() == icm.getPixelSize() && originalModel.getMapSize() == icm.getMapSize()) {
                 // Old model already had efficient palette
                 return null;
@@ -107,17 +107,20 @@ public class PalettizeOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         return new BufferedImage((int) destBounds.getWidth(), (int) destBounds.getHeight(), destCM.getPixelSize() < 8 ? BufferedImage.TYPE_BYTE_BINARY : BufferedImage.TYPE_BYTE_INDEXED, (IndexColorModel) destCM);
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -127,6 +130,7 @@ public class PalettizeOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

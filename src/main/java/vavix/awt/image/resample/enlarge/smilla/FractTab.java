@@ -45,8 +45,9 @@ class FractTab {
 
     private MyArray fTab;
     private RandGen randG;
-    private int[] randTab;
-    private float scaleF, invScaleF;
+    private final int[] randTab;
+    private final float scaleF;
+    private final float invScaleF;
 
     public FractTab(float sF) {
         scaleF = sF;

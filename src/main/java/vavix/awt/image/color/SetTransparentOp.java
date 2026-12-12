@@ -24,7 +24,7 @@ import java.awt.image.ColorModel;
 public class SetTransparentOp implements BufferedImageOp {
 
     /** */
-    private int argb;
+    private final int argb;
 
     /**
      * TODO hints
@@ -37,6 +37,7 @@ public class SetTransparentOp implements BufferedImageOp {
      * @param src should be indexed color model
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)} 
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -60,6 +61,7 @@ public class SetTransparentOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model 
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -70,11 +72,13 @@ public class SetTransparentOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -84,6 +88,7 @@ public class SetTransparentOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

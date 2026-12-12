@@ -22,10 +22,10 @@ public class BinPacker {
 
     private int packSize;
     private int numPacked;
-    private List<Rect> rects = new ArrayList<>();
-    private List<Rect> packs = new ArrayList<>();
-    private List<Integer> roots = new ArrayList<>();
-    private List<List<Rect>> results = new ArrayList<>();
+    private final List<Rect> rects = new ArrayList<>();
+    private final List<Rect> packs = new ArrayList<>();
+    private final List<Integer> roots = new ArrayList<>();
+    private final List<List<Rect>> results = new ArrayList<>();
 
     /**
      * Packs rectangles.
@@ -84,7 +84,7 @@ public class BinPacker {
     public static class Rect extends Rectangle implements Comparable<Rect>, Cloneable {
 
         public int id;
-        private int[] children = new int[2];
+        private final int[] children = new int[2];
         public boolean rotated;
         private boolean packed;
 
@@ -118,7 +118,7 @@ public class BinPacker {
 //System.err.println("new rect: " + this);
         }
 
-        private final int getArea() {
+        private int getArea() {
             return width * height;
         }
 
@@ -148,6 +148,7 @@ public class BinPacker {
                                  children[1]);
         }
 
+        @Override
         public Object clone() {
             Rect rect = new Rect(x, y, width, height, id);
             rect.rotated = false;
@@ -265,7 +266,7 @@ public class BinPacker {
         }
     }
 
-    private final void addPackToArray(int pack, List<Rect> array) {
+    private void addPackToArray(int pack, List<Rect> array) {
         assert isPackValid(pack);
 
         int i = pack;
@@ -281,11 +282,11 @@ public class BinPacker {
         }
     }
 
-    private final boolean isRectValid(int i) {
+    private boolean isRectValid(int i) {
         return i >= 0 && i < this.rects.size();
     }
 
-    private final boolean isPackValid(int i) {
+    private boolean isPackValid(int i) {
         return i >= 0 && i < this.packs.size();
     }
 }

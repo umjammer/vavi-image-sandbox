@@ -20,7 +20,6 @@ import javax.swing.JSplitPane;
 import vavi.awt.image.resample.AwtResampleOp;
 import vavi.awt.image.resample.FfmpegResampleOp;
 import vavi.swing.JImageComponent;
-import vavix.awt.image.resample.ZhoumxLanczosResample2Op;
 
 
 /**

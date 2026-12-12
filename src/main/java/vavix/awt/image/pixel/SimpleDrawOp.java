@@ -27,13 +27,13 @@ import vavi.util.Debug;
 public class SimpleDrawOp implements BufferedImageOp {
 
     /** draw source point x */
-    private int dx;
+    private final int dx;
     /** draw source point y */
-    private int dy;
+    private final int dy;
     /** destination width */
-    private int dw;
+    private final int dw;
     /** destination height */
-    private int dh;
+    private final int dh;
 
     /**
      * @param dx x of the output position in dst
@@ -51,6 +51,7 @@ public class SimpleDrawOp implements BufferedImageOp {
     /**
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -72,6 +73,7 @@ Debug.printf(Level.FINE, "%dx%d of %dx%d on %d,%d of %dx%d%n", dw, dh, w, h, x, 
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -82,11 +84,13 @@ Debug.printf(Level.FINE, "%dx%d of %dx%d on %d,%d of %dx%d%n", dw, dh, w, h, x, 
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, dw, dh);
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -96,6 +100,7 @@ Debug.printf(Level.FINE, "%dx%d of %dx%d on %d,%d of %dx%d%n", dw, dh, w, h, x, 
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

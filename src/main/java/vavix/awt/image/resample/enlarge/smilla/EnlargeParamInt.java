@@ -46,12 +46,12 @@ class EnlargeParamInt {
         this.fractNoise = fractNoise;
     }
 
-    int sharp;
-    int flat;
-    int dither;
-    int deNoise;
-    int preSharp;
-    int fractNoise;
+    final int sharp;
+    final int flat;
+    final int dither;
+    final int deNoise;
+    final int preSharp;
+    final int fractNoise;
 
     public EnlargeParameter floatParam() {
         EnlargeParameter p = new EnlargeParameter();

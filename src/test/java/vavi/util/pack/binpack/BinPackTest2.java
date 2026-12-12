@@ -55,6 +55,7 @@ System.err.println("pack: " + l + "/" + ds.size());
                 setBackground(Color.white);
                 setPreferredSize(new Dimension(SIZE, SIZE));
             }
+            @Override
             public void paint(Graphics g) {
                 g.setColor(Color.black);
                 g.fillRect(0, 0, SIZE, SIZE);

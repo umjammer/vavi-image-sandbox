@@ -62,7 +62,7 @@ class GLImaging {
         }
     }
 
-    ///////////// load Image ////////////////////////////////////
+    // load Image
 
     // Format: int[] of pixels from a Java
     // image with BufferedImage.getRGB()
@@ -254,7 +254,7 @@ class GLImaging {
         }
     }
 
-    ///////////// draw /////////////////////////////////////
+    // draw
 
     public void draw(GL gl) {
         // Load image, if necessary.

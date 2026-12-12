@@ -23,7 +23,7 @@ import vavi.awt.image.resample.AwtResampleOp;
  */
 public class RollingArtwork_filter_x3 {
 
-    String name = "/erika.jpg";
+    final String name = "/erika.jpg";
 
     @Test
     public void test01() throws Exception {

@@ -15,8 +15,8 @@ public class MyFrame extends JFrame implements GLEventListener{
     GLU glu;
     GLUT glut;
 
-    GLCapabilities caps = new GLCapabilities();
-    GLJPanel mycanvas   = new GLJPanel(caps);
+    final GLCapabilities caps = new GLCapabilities();
+    final GLJPanel mycanvas   = new GLJPanel(caps);
 
     public MyFrame(String title){
         mycanvas.addGLEventListener(this);
@@ -33,6 +33,7 @@ public class MyFrame extends JFrame implements GLEventListener{
         myframe.setVisible(true);
     }
 
+    @Override
     public void init(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
         glu = new GLU();
@@ -41,6 +42,7 @@ public class MyFrame extends JFrame implements GLEventListener{
         gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         gl.glShadeModel(GL.GL_FLAT);
     }
+    @Override
     public void display(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
         //
@@ -53,10 +55,12 @@ public class MyFrame extends JFrame implements GLEventListener{
         glut.glutWireCube(1.0f);
         gl.glFlush();
     }
+    @Override
     public void displayChanged(GLAutoDrawable drawable, boolean modeChanged,
-            boolean deviceChanged){
+                               boolean deviceChanged){
 
     }
+    @Override
     public void reshape(GLAutoDrawable drawable, int x, int y, int w, int h){
         GL gl = drawable.getGL();
         //

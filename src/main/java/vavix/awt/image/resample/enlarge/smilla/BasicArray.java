@@ -40,8 +40,8 @@ abstract class BasicArray<T extends Primitive<T>> {
 
     public T newContent() {
         try {
-            return primitiveClass.newInstance();
-        } catch (InstantiationException | IllegalAccessException e) {
+            return primitiveClass.getDeclaredConstructor().newInstance();
+        } catch (InstantiationException | IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
             throw new IllegalStateException(e);
         }
     }
@@ -259,8 +259,8 @@ abstract class BasicArray<T extends Primitive<T>> {
     }
 
     private static class TnA<Y> {
-        Class<Y> type;
-        Y arg;
+        final Class<Y> type;
+        final Y arg;
         TnA(Class<Y> type, Y arg) {
             this.type = type;
             this.arg = arg;
@@ -269,7 +269,7 @@ abstract class BasicArray<T extends Primitive<T>> {
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    private final <X extends BasicArray<T>> X newInstance(TnA<?>... tna) {
+    private <X extends BasicArray<T>> X newInstance(TnA<?>... tna) {
         try {
             return ((Class<X>) getClass()).getConstructor(Arrays.stream(tna).map(a -> a.type).toArray(Class[]::new))
                     .newInstance(Arrays.stream(tna).map(a -> a.arg).toArray(Object[]::new));

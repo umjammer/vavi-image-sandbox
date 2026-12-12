@@ -41,7 +41,7 @@ public class Qrcode {
     /** */
     private char errorCorrectionLevel;
     /** */
-    private static final BidiMap levels = new TreeBidiMap();
+    private static final BidiMap<Integer, Character> levels = new TreeBidiMap<>();
     /* */
     static {
         levels.put(0, ERROR_CORRECTION_LEVEL_M);
@@ -67,7 +67,7 @@ public class Qrcode {
     private int structureAppendParity;
     /** */
     @SuppressWarnings("unused")
-    private String structureAppendOriginalData;
+    private final String structureAppendOriginalData;
 
     /**
      * Creates a QR code generator with default values.
@@ -460,20 +460,12 @@ public class Qrcode {
             totalDataBits += dataBits[i];
         }
 
-        int ec;
-        switch (errorCorrectionLevel) {
-        case ERROR_CORRECTION_LEVEL_L:
-            ec = 1;
-            break;
-        case ERROR_CORRECTION_LEVEL_Q:
-            ec = 3;
-            break;
-        case ERROR_CORRECTION_LEVEL_H:
-            ec = 2;
-            break;
-        default:
-            ec = 0;
-        }
+        int ec = switch (errorCorrectionLevel) {
+            case ERROR_CORRECTION_LEVEL_L -> 1;
+            case ERROR_CORRECTION_LEVEL_Q -> 3;
+            case ERROR_CORRECTION_LEVEL_H -> 2;
+            default -> 0;
+        };
 
         int maxDataBits = 0;
 
@@ -836,7 +828,7 @@ public class Qrcode {
 
         for (int i = 0; i < ll; i++) {
             if (i < ls) {
-                if (ind == "xor") {
+                if (ind.equals("xor")) {
                     res[i] = (byte) (xl[i] ^ xs[i]);
                 } else {
                     res[i] = (byte) (xl[i] | xs[i]);

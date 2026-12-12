@@ -27,28 +27,29 @@ import javax.swing.JTextArea;
  */
 public class Controller {
     //Program Variables
-    private View view;
-    private Model model;
+    private final View view;
+    private final Model model;
 
     //Panel Displays
-    private JPanel decode_panel;
-    private JPanel encode_panel;
+    private final JPanel decode_panel;
+    private final JPanel encode_panel;
 
     //Panel Variables
-    private JTextArea input;
-    private JButton encodeButton, decodeButton;
-    private JLabel image_input;
+    private final JTextArea input;
+    private final JButton encodeButton;
+    private final JButton decodeButton;
+    private final JLabel image_input;
 
     //Menu Variables
-    private JMenuItem encode;
-    private JMenuItem decode;
-    private JMenuItem exit;
+    private final JMenuItem encode;
+    private final JMenuItem decode;
+    private final JMenuItem exit;
 
     //action event classes
-    private Encode enc;
-    private Decode dec;
-    private EncodeButton encButton;
-    private DecodeButton decButton;
+    private final Encode enc;
+    private final Decode dec;
+    private final EncodeButton encButton;
+    private final DecodeButton decButton;
 
     //decode variable
     private String stat_path = "";
@@ -119,6 +120,7 @@ public class Controller {
     private class Encode implements ActionListener {
         /* handles the click event
          * @param e The ActionEvent Object */
+        @Override
         public void actionPerformed(ActionEvent e) {
             encode_view(); //show the encode view
         }
@@ -133,6 +135,7 @@ public class Controller {
          * 
          * @param e The ActionEvent Object
          */
+        @Override
         public void actionPerformed(ActionEvent e) {
             decode_view(); //show the decode view
 
@@ -167,6 +170,7 @@ public class Controller {
     private static class Exit implements ActionListener {
         /* handles the click event
          * @param e The ActionEvent Object */
+        @Override
         public void actionPerformed(ActionEvent e) {
             System.exit(0); //exit the program
         }
@@ -181,6 +185,7 @@ public class Controller {
          * 
          * @param e The ActionEvent Object
          */
+        @Override
         public void actionPerformed(ActionEvent e) {
             //start path of displayed File Chooser
             JFileChooser chooser = new JFileChooser("./");
@@ -235,10 +240,11 @@ public class Controller {
          * 
          * @param e The ActionEvent Object
          */
+        @Override
         public void actionPerformed(ActionEvent e) {
             String message = model.decode(stat_path, stat_name);
             System.out.println(stat_path + ", " + stat_name);
-            if (message != "") {
+            if (!message.equals("")) {
                 encode_view();
                 JOptionPane.showMessageDialog(view,
                                               "The Image was decoded Successfully!",

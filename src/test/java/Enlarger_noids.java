@@ -36,7 +36,7 @@ import static vavix.util.DelayedWorker.later;
  */
 public class Enlarger_noids {
 
-    static long time;
+    static final long time;
 
     static {
 //        IIOUtil.setOrder(ImageReaderSpi.class, "com.sixlegs.png.iio.PngImageReaderSpi", "com.sun.imageio.plugins.png.PNGImageReaderSpi");

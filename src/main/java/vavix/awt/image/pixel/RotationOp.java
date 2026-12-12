@@ -27,7 +27,7 @@ public class RotationOp implements BufferedImageOp {
     public static final int ROTATE_RIGHT_90 = 1;
     public static final int ROTATE_180 = 2;
 
-    private int how;
+    private final int how;
 
     /** */
     public RotationOp(int how) {
@@ -37,6 +37,7 @@ public class RotationOp implements BufferedImageOp {
     /**
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)} 
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -75,6 +76,7 @@ public class RotationOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model 
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -85,19 +87,17 @@ public class RotationOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
-        switch (how) {
-        case ROTATE_LEFT_90:
-        case ROTATE_RIGHT_90:
-            return new Rectangle(0, 0, src.getHeight(), src.getWidth());
-        case ROTATE_180:
-            return new Rectangle(0, 0, src.getWidth(), src.getHeight());
-        default:
-            throw new IllegalArgumentException("how: " + how);
-        }
+        return switch (how) {
+            case ROTATE_LEFT_90, ROTATE_RIGHT_90 -> new Rectangle(0, 0, src.getHeight(), src.getWidth());
+            case ROTATE_180 -> new Rectangle(0, 0, src.getWidth(), src.getHeight());
+            default -> throw new IllegalArgumentException("how: " + how);
+        };
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -107,6 +107,7 @@ public class RotationOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

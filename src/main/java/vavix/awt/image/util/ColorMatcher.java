@@ -16,9 +16,9 @@ import java.awt.Color;
  */
 public class ColorMatcher {
 
-    private Rgb rgb = new Rgb(127, 127, 127);
+    private final Rgb rgb = new Rgb(127, 127, 127);
 
-    private Color[] results = new Color[6];
+    private final Color[] results = new Color[6];
 
     /**
      *
@@ -35,7 +35,7 @@ public class ColorMatcher {
     }
 
     /** */
-    private static final int rc(int x, int m) {
+    private static int rc(int x, int m) {
         if (x > m) {
             return m;
         }

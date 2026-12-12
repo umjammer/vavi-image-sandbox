@@ -70,7 +70,7 @@ class Model {
      * 
      * @param f The complete path name of the image.
      * @return A BufferedImage of the supplied file path
-     * @see Steganography#userSpace
+     * @see "Steganography#userSpace"
      */
     private BufferedImage getImage(String f) {
         BufferedImage image = null;

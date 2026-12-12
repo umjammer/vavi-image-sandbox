@@ -13,6 +13,7 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -29,7 +30,9 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import vavi.imageio.IIOUtil;
 
@@ -47,6 +50,7 @@ public class GifRendererTest {
     }
 
     @Test
+    @DisplayName("imageIO to GifRenderer")
     public void test01() throws Exception {
 
         ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
@@ -74,6 +78,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
     }
 
     @Test
+    @DisplayName("anigif by ImageIcon")
+    @EnabledIfSystemProperty(named = "vavi.test", matches = "ide")
     public void test02() throws Exception {
         // animation gif image should be created by {@link ImageIcon#init(URL)}, not by ImageIO
         Icon imageIcon = new ImageIcon(GifRendererTest.class.getResource("/sample.gif"));
@@ -83,6 +89,9 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         frame.getContentPane().add(label);
         frame.pack();
         frame.setVisible(true);
+
+        CountDownLatch cdl = new CountDownLatch(1);
+        cdl.await();
     }
 
     static class LoopCounter {
@@ -100,6 +109,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
     }
 
     @Test
+    @DisplayName("anigif by GifRenderer")
+    @EnabledIfSystemProperty(named = "vavi.test", matches = "ide")
     public void test03() throws Exception {
 
         ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
@@ -132,6 +143,7 @@ System.err.println(renderer.getDelayTime(imageMetaData));
         LoopCounter counter = new LoopCounter(images.size());
 
         JPanel panel = new JPanel() {
+            @Override
             public void paintComponent(Graphics g) {
                 g.drawImage(images.get(counter.get()), 0, 0, this);
             }
@@ -140,6 +152,7 @@ System.err.println(renderer.getDelayTime(imageMetaData));
 
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
         Runnable task = new Runnable() {
+            @Override
             public void run() {
                 counter.increment();
                 panel.repaint();
@@ -154,9 +167,14 @@ System.err.println(renderer.getDelayTime(imageMetaData));
         frame.getContentPane().add(panel);
         frame.pack();
         frame.setVisible(true);
+
+        CountDownLatch cdl = new CountDownLatch(1);
+        cdl.await();
     }
 
     @Test
+    @DisplayName("anigif stop motion stepping by mouse click")
+    @EnabledIfSystemProperty(named = "vavi.test", matches = "ide")
     public void test04() throws Exception {
 
         ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
@@ -186,6 +204,7 @@ System.err.println(renderer.getDelayTime(imageMetaData));
         LoopCounter counter = new LoopCounter(images.size());
 
         JPanel panel = new JPanel() {
+            @Override
             public void paintComponent(Graphics g) {
                 g.drawImage(images.get(counter.get()), 0, 0, this);
             }
@@ -195,6 +214,7 @@ System.err.println(renderer.getDelayTime(imageMetaData));
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         panel.addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 counter.increment();
                 panel.repaint();
@@ -205,6 +225,9 @@ System.err.println(renderer.getDelayTime(imageMetaData));
         frame.setTitle((counter.get() + 1) + "/" + counter.max);
         frame.pack();
         frame.setVisible(true);
+
+        CountDownLatch cdl = new CountDownLatch(1);
+        cdl.await();
     }
 
     /**

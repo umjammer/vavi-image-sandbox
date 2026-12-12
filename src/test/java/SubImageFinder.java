@@ -104,6 +104,7 @@ public class SubImageFinder {
                 if (r[0] != -1) {
                     System.err.println(r[0] + ", " + r[1]);
                     JPanel panel = new JPanel() {
+                        @Override
                         public void paint(Graphics g) {
                             g.drawImage(image, 0, 0, this);
                             g.setColor(Color.red);

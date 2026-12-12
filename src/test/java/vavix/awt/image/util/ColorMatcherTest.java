@@ -92,6 +92,7 @@ public class ColorMatcherTest {
         basePanel.add(panel);
 
         MouseListener mouseListener = new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 Color color = ((JPanel) e.getSource()).getBackground();
                 colorPanel.setBackground(color);

@@ -27,9 +27,9 @@ import javax.swing.JOptionPane;
 public class ResampleMaskOp implements BufferedImageOp {
 
     /** */
-    private float sx;
+    private final float sx;
     /** */
-    private float sy;
+    private final float sy;
 
     /**
      * TODO hints
@@ -42,6 +42,7 @@ public class ResampleMaskOp implements BufferedImageOp {
     /**
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (src.getType() != BufferedImage.TYPE_BYTE_BINARY) { // TODO check colors 2
             throw new IllegalArgumentException("not B&W color model image");
@@ -55,8 +56,8 @@ public class ResampleMaskOp implements BufferedImageOp {
         BufferedImage tempImage = new BufferedImage(destBounds.width, destBounds.height, BufferedImage.TYPE_INT_ARGB);
         BufferedImage filteredImage = new AwtResampleOp(sx, sy).filter(src, tempImage);
         tempImage.flush();
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(filteredImage), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(src));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(filteredImage), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(src)); }
 //System.err.println("colorModel: " + filteredImage.getColorModel());
 
         int dw = dst.getWidth();
@@ -71,8 +72,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
             }
         }
         dst.getRaster().setPixels(0, 0, dw, dh, dstPixels);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(dst), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(filteredImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(dst), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(filteredImage)); }
         filteredImage.flush();
 
         return dst;
@@ -81,6 +82,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -91,11 +93,13 @@ if (System.getProperty("vavi.test", "").equals("ide"))
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, (int) (src.getWidth() * sx), (int) (src.getHeight() * sy));
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -105,6 +109,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

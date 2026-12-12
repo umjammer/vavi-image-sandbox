@@ -14,8 +14,6 @@ import java.awt.image.IndexColorModel;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,7 +75,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
  JOptionPane.showMessageDialog(null, new ImageIcon(image3), "fillTrancerateIndex 01", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
     }
 
-    int leastColor = 10;
+    final int leastColor = 10;
 
     @Test
     public void test02() {

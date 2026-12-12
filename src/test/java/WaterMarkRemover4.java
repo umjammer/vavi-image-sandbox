@@ -129,7 +129,7 @@ Debug.println("rows: " + img.rows() + ", " + tmpl.rows());
         }
 
         if (valid) {
-            return new Rectangle ((int) matchLoc.x(), (int) matchLoc.y(), tmpl.cols(), tmpl.rows());
+            return new Rectangle (matchLoc.x(), matchLoc.y(), tmpl.cols(), tmpl.rows());
         } else {
             return null;
         }
@@ -151,7 +151,7 @@ Debug.println("inExt: " + args[3]);
     static class Mark {
         Mat mat;
         BufferedImage image;
-        Color color;
+        final Color color;
 
         Mark(String filename, Color color) throws IOException {
             this.color = color;
@@ -173,11 +173,11 @@ Debug.println("inExt: " + args[3]);
 
     static class Page {
         static final double THRESHOLD = 0.6;
-        Path path;
+        final Path path;
         Mat mat;
         BufferedImage original;
         BufferedImage image;
-        Map<Mark, Rectangle> markers = new HashMap<>();
+        final Map<Mark, Rectangle> markers = new HashMap<>();
         double threshold = THRESHOLD;
         Method method = Method.white;
         boolean isBlack;
@@ -194,7 +194,7 @@ Debug.println("canny mat: " + mat);
         }
 
         void clear() {
-            if (markers.size() > 0) {
+            if (!markers.isEmpty()) {
                 markers.clear();
             }
         }
@@ -330,12 +330,12 @@ Debug.println("canny mat: " + mat);
         };
 
         int index = 0;
-        Set<Mark> marks = new HashSet<>();
-        List<Page> pages = new ArrayList<>();
+        final Set<Mark> marks = new HashSet<>();
+        final List<Page> pages = new ArrayList<>();
 
-        View view;
+        final View view;
 
-        Random random = new Random();
+        final Random random = new Random();
 
         Model(View view) throws IOException {
             this.view = view;
@@ -505,10 +505,10 @@ System.err.println("saving done.");
 
     Model model;
 
-    JCheckBox xorCheckBox;
+    final JCheckBox xorCheckBox;
     JSlider thresholdJSlider;
-    JComboBox<Mark> marksComboBox;
-    JCheckBox bwCheckBox;
+    final JComboBox<Mark> marksComboBox;
+    final JCheckBox bwCheckBox;
 
     /** */
     public static class MyUpdater implements Updater<Params> {

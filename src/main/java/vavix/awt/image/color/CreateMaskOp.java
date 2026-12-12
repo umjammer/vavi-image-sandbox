@@ -24,7 +24,7 @@ import java.awt.image.ColorModel;
 public class CreateMaskOp implements BufferedImageOp {
 
     /** mask */
-    private int argb;
+    private final int argb;
 
     /**
      * TODO hints, mask color
@@ -43,6 +43,7 @@ public class CreateMaskOp implements BufferedImageOp {
      * @param src should be indexed color model
      * @param dst when null, created by {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, null);
@@ -66,17 +67,20 @@ public class CreateMaskOp implements BufferedImageOp {
     /**
      * @return always return B&W color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         return new BufferedImage(destBounds.width, destBounds.height, BufferedImage.TYPE_BYTE_BINARY);
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -86,6 +90,7 @@ public class CreateMaskOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

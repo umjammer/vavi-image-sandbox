@@ -43,62 +43,74 @@ public class Point2 implements Primitive<Point2> {
         y = y0;
     }
 
+    @Override
     public Point2 operatorEqual(Point2 p) {
         x = p.x;
         y = p.y;
         return this;
     }
 
+    @Override
     public Point2 operatorPlusEqual(Point2 p) {
         x += p.x;
         y += p.y;
         return this;
     }
 
+    @Override
     public Point2 operatorMinusEqual(Point2 p) {
         x -= p.x;
         y -= p.y;
         return this;
     }
 
+    @Override
     public Point2 operatorMultiplyEqual(float a) {
         x *= a;
         y *= a;
         return this;
     }
 
+    @Override
     public Point2 operatorPlus(Point2 p) {
         return p.operatorPlusEqual(this);
     }
 
+    @Override
     public Point2 operatorMinus(Point2 p) {
         p.x = x - p.x;
         p.y = y - p.y;
         return p;
     }
 
+    @Override
     public Point2 operatorMinus() {
         return new Point2(-x, -y);
     }
 
+    @Override
     public float operatorMultiply(Point2 p) {
         return x * p.x + y * p.y;
     }
 
+    @Override
     public Point2 operatorMultiply(float a) {
         return new Point2(x * a, y * a);
     }
 
+    @Override
     public boolean isZero() {
         return x == 0.0 && y == 0.0;
     }
 
+    @Override
     public Point2 normalized() {
         float d = (float) Math.sqrt(x * x + y * y);
         d = 1.0f / d;
         return new Point2(x * d, y * d);
     }
 
+    @Override
     public void normalize() {
         float d = (float) Math.sqrt(x * x + y * y);
         if (d > 0.0) {
@@ -108,22 +120,27 @@ public class Point2 implements Primitive<Point2> {
         }
     }
 
+    @Override
     public float norm() {
         return (1.0f / 2.0f) * (Math.abs(x) + Math.abs(y));
     }
 
+    @Override
     public float norm1() {
         return (float) Math.sqrt(x * x + y * y);
     }
 
+    @Override
     public void clip() {
     }
 
+    @Override
     public void addMul(float a, Point2 p) {
         x += a * p.x;
         y += a * p.y;
     }
 
+    @Override
     public void setZero() {
         x = y = 0.0f;
     }
@@ -172,6 +189,7 @@ public class Point2 implements Primitive<Point2> {
         return phi;
     }
 
+    @Override
     public Point2 operatorMultiply(float a, Point2 p) {
         p = p.operatorMultiplyEqual(a);
         return p;

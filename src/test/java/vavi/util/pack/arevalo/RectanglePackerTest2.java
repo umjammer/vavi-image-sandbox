@@ -55,6 +55,7 @@ public class RectanglePackerTest2 {
                 setBackground(Color.white);
                 setPreferredSize(new Dimension(640, 480));
             }
+            @Override
             public void paint(Graphics g) {
                 g.setColor(Color.black);
                 g.fillRect(0, 0, 640, 640);
