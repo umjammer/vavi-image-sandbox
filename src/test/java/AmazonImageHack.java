@@ -9,7 +9,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.net.URL;
 import java.net.URLEncoder;
-
+import java.nio.charset.StandardCharsets;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -45,7 +45,7 @@ public class AmazonImageHack {
                 int r = (c & 0x00ff0000) >> 16;
                 int g = (c & 0x0000ff00) >> 8;
                 int b = c & 0x000000ff;
-                sb.append(String.format(text, URLEncoder.encode("#", "UTF-8"), x, y, x + 19, y + 19, "times", 20, r, g, b));
+                sb.append(String.format(text, URLEncoder.encode("#", StandardCharsets.UTF_8), x, y, x + 19, y + 19, "times", 20, r, g, b));
             }
         }
         sb.append(ext);
@@ -54,6 +54,7 @@ System.err.println(sb.length());
         final BufferedImage image2 = ImageIO.read(new URL(sb.toString()));
 
         final JPanel panel = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 g.drawImage(image2, 0, 0, this);
             }

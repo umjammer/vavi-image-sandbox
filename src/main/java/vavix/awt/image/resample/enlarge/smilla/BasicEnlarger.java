@@ -62,16 +62,21 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
     // srcBlock contains additional margins of borderPixels
     private BasicArray<T> srcBlock, dstBlock;
 
-    private float scaleFaktX, invScaleFaktX;
+    private final float scaleFaktX;
+    private final float invScaleFaktX;
 
-    private float scaleFaktY, invScaleFaktY;
+    private final float scaleFaktY;
+    private final float invScaleFaktY;
 
-    private int sizeX, sizeY;
+    private final int sizeX;
+    private final int sizeY;
 
-    private int sizeXDst, sizeYDst;
+    private final int sizeXDst;
+    private final int sizeYDst;
 
     // size of resulting image
-    private int outputWidth, outputHeight;
+    private final int outputWidth;
+    private final int outputHeight;
 
     // pos of cliprect within image ( generate black margins )
     private int offsetX, offsetY;
@@ -80,7 +85,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
     private int clipX0, clipX1, clipY0, clipY1;
 
     // if scaleF < 1.0: don't allocate blocks&tabs, only call ShrinkClip()
-    private boolean onlyShrinking;
+    private final boolean onlyShrinking;
 
     //
     // Parameters
@@ -129,7 +134,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     private int dstMaxBX, dstMaxBY; // clipped part of the current block
 
-    private RandGen randGen;
+    private final RandGen randGen;
 
     private FractTab fractTab; // used for deforming kernels
 
@@ -139,9 +144,9 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     private float[] invTab; // table for x . 1/x ( for inner loop )
 
-    private int[] smallToBigTabX; // tables for mapping small/dst-pixels to big/src-pixels
+    private final int[] smallToBigTabX; // tables for mapping small/dst-pixels to big/src-pixels
 
-    private int[] smallToBigTabY; //
+    private final int[] smallToBigTabY; //
 
     // Before Enlarging, calculate the importance of each BigPixel in Block
     //
@@ -176,57 +181,55 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
 
     // Helper-Matrices containing values and weights of the current 5x5 BigPixels
     @SuppressWarnings("unchecked")
-    private T[] bigPixelColor = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelColor = (T[]) new Primitive[5 * 5];
 
-    private float[] bigPixelWeight = new float[5 * 5];
+    private final float[] bigPixelWeight = new float[5 * 5];
 
-    private float[] bigPixelIntensity = new float[5 * 5];
+    private final float[] bigPixelIntensity = new float[5 * 5];
 
     // increased weight near pixel-center dep. of d2L
-    private float[] bigPixelCenterW = new float[5 * 5];
+    private final float[] bigPixelCenterW = new float[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDX = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDX = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDY = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDY = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2X = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2X = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2Y = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2Y = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelDXY = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelDXY = (T[]) new Primitive[5 * 5];
 
     @SuppressWarnings("unchecked")
-    private T[] bigPixelD2L = (T[]) new Primitive[5 * 5];
+    private final T[] bigPixelD2L = (T[]) new Primitive[5 * 5];
 
     // for FractNoise: random kernel center pos & center val for fract deform kernels
-    private int[] bigPixelFractCX = new int[5 * 5];
+    private final int[] bigPixelFractCX = new int[5 * 5];
 
-    private int[] bigPixelFractCY = new int[5 * 5];
+    private final int[] bigPixelFractCY = new int[5 * 5];
 
-    private float[] bigPixelFractCVal = new float[5 * 5];
+    private final float[] bigPixelFractCVal = new float[5 * 5];
 
-    private static class InternalArray<X extends Primitive<X>> extends BasicArray<X> {
-        static Class primitiveClass;
-        public InternalArray(BasicArray<X> aSrc) {
-            super(primitiveClass, aSrc);
+    /** a basic array for any primitive type, the element class is given at runtime */
+    static class InternalArray<X extends Primitive<X>> extends BasicArray<X> {
+        public InternalArray(Class<X> clazz, BasicArray<X> aSrc) {
+            super(clazz, aSrc);
         }
 
-        public InternalArray(int sx, int sy) {
-            super(primitiveClass, sx, sy);
-        }
-
-        public InternalArray() {
-            super(primitiveClass);
+        public InternalArray(Class<X> clazz, int sx, int sy) {
+            super(clazz, sx, sy);
         }
     }
 
+    private final Class<T> primitiveClass;
+
     public BasicEnlarger(Class<T> clazz, final EnlargeFormat format, final EnlargeParameter param) {
-        InternalArray.primitiveClass = clazz;
+        this.primitiveClass = clazz;
 
         // int srcSizeX, int srcSizeY, float scaleF) {
         sizeX = format.srcWidth;
@@ -269,8 +272,8 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         sizeDstBlock = Constants.blockLen;
         sizeSrcBlockX = (int) (invScaleFaktX * (sizeDstBlock) + 0.5) + 2 * Constants.srcBlockMargin;
         sizeSrcBlockY = (int) (invScaleFaktY * (sizeDstBlock) + 0.5) + 2 * Constants.srcBlockMargin;
-        srcBlock = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dstBlock = new InternalArray(sizeDstBlock, sizeDstBlock);
+        srcBlock = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        dstBlock = new InternalArray<>(clazz, sizeDstBlock, sizeDstBlock);
 
         baseWeights = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
         workMask = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
@@ -278,12 +281,12 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         baseIntensity = new MyArray(sizeSrcBlockX, sizeSrcBlockY);
         workMaskDst = new MyArray(sizeDstBlock, sizeDstBlock);
 
-        dX = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dY = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2X = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2Y = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        dXY = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
-        d2L = new InternalArray(sizeSrcBlockX, sizeSrcBlockY);
+        dX = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        dY = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        d2X = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        d2Y = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        dXY = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
+        d2L = new InternalArray<>(clazz, sizeSrcBlockX, sizeSrcBlockY);
 
         selectDiffTab = new float[Constants.diffTabLen];
         centerWeightTab = new float[Constants.diffTabLen];
@@ -889,7 +892,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
                             // the last quadric in every row is new
                             float px = fx - (ax);
                             float py = fy - (ay);
-                            quadricCalc(px, py, a, deltaX, quadric[a], quadDelta[a], quadD2[a]);
+                            quadricCalc(px, py, a, deltaX, quadric, quadDelta, quadD2);
                             a++;
                         }
                     }
@@ -909,7 +912,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
                 T smallColor = dstBlock.get(dstBX, dstBY);
 
                 // for diffCalc fract-modify smallColor
-                T smallColorFract = smallColor;
+                T smallColorFract = srcBlock.copyOf(smallColor);
 
                 if (fractTab != null && fractNoiseF > 0.0) {
                     float wf = myFractTab().getT(dstBX + dstBlockEdgeX(), dstBY + dstBlockEdgeY());
@@ -941,7 +944,7 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
                             for (ax = 0; ax < 5; ax++) {
                                 float px = fx - (ax);
                                 float py = fy - (ay);
-                                quadricCalc(px, py, a, deltaX, quadric[a], quadDelta[a], quadD2[a]);
+                                quadricCalc(px, py, a, deltaX, quadric, quadDelta, quadD2);
                                 a++;
                             }
                         }
@@ -1088,8 +1091,10 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         srcLine = (T[]) new Primitive[sizeX + 2];
         addLine = (T[]) new Primitive[sizeXDst + 2];
         dstLine = (T[]) new Primitive[sizeXDst + 2];
-        for (dstX = 0; dstX < sizeXDst; dstX++)
-            dstLine[dstX].setZero();
+        for (dstX = 0; dstX < sizeXDst + 2; dstX++) {
+            addLine[dstX] = srcBlockNewContent();
+            dstLine[dstX] = srcBlockNewContent();
+        }
 
         if (clipY0 > 0) {
             srcY0 = (int) ((clipY0 - 1) / scaleFaktY + 0.5);
@@ -1129,6 +1134,14 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         }
         if (dstY >= clipY0 && dstY < clipY1) {
             writeDstLine(dstY, dstLine);
+        }
+    }
+
+    private T srcBlockNewContent() {
+        try {
+            return primitiveClass.getDeclaredConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
         }
     }
 
@@ -1782,7 +1795,9 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         return modC;
     }
 
-    private void quadricCalc(float fx, float fy, int a, float deltaX, T quad, T quadD, T quadD2) {
+    /** results are stored into quadric[a], quadDelta[a], quadD2[a] (c++ reference out-params) */
+    private void quadricCalc(float fx, float fy, int a, float deltaX, T[] quadric, T[] quadDelta, T[] quadD2Arr) {
+        T quad, quadD, quadD2;
         quad = bigPixelDX[a].operatorMultiply(fx).operatorPlus(bigPixelDY[a].operatorMultiply(fy));
         quad = quad.operatorPlusEqual(bigPixelD2X[a].operatorMultiply(0.35f * fx * fx)
                 .operatorPlus(bigPixelD2Y[a].operatorMultiply(0.35f * fy * fy)));
@@ -1795,6 +1810,10 @@ public abstract class BasicEnlarger<T extends Primitive<T>> {
         quadD = quadD.operatorMultiplyEqual(derivF);
 
         quadD2 = bigPixelD2X[a].operatorMultiply(0.7f * derivF * deltaX * deltaX);
+
+        quadric[a] = quad;
+        quadDelta[a] = quadD;
+        quadD2Arr[a] = quadD2;
     }
 
     @SuppressWarnings("unused")

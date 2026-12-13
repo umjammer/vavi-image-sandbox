@@ -10,7 +10,7 @@ import java.awt.image.ColorModel;
 
 
 /**
- * AreaAverage よりちょっとマシ
+ * slightly better than AreaAverage
  * 
  * @see "http://mxsoftware20071114144427.javaeye.com/blog/251089"
  */
@@ -18,9 +18,9 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
 
     private int width;
     private int height;
-    private int scaledWidth;
-    private int scaledHeight;
-    double support = 3.0;
+    private final int scaledWidth;
+    private final int scaledHeight;
+    final double support = 3.0;
     double[] contrib;
     double[] normContrib;
     double[] tmpContrib;
@@ -37,6 +37,7 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
      * Start: Use Lanczos filter to replace the original algorithm for image
      * scaling. Lanczos improves quality of the scaled image modify by :blade
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         width = src.getWidth();
         height = src.getHeight();
@@ -48,7 +49,7 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /** */
-    private static final double lanczos(int i, int inWidth, int outWidth, double Support) {
+    private static double lanczos(int i, int inWidth, int outWidth, double Support) {
         double x = (double) i * (double) outWidth / inWidth;
         return Math.sin(x * Math.PI) / (x * Math.PI) * Math.sin(x * Math.PI / Support) / (x * Math.PI / Support);
     }
@@ -107,24 +108,24 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /** */ 
-    private static final int getRedValue(int rgbValue) {
+    private static int getRedValue(int rgbValue) {
         int temp = rgbValue & 0x00ff0000;
         return temp >> 16;
     }
 
     /** */ 
-    private static final int getGreenValue(int rgbValue) {
+    private static int getGreenValue(int rgbValue) {
         int temp = rgbValue & 0x0000ff00;
         return temp >> 8;
     }
 
     /** */ 
-    private static final int getBlueValue(int rgbValue) {
+    private static int getBlueValue(int rgbValue) {
         return rgbValue & 0x000000ff;
     }
 
     /** */ 
-    private static final int getRGB(int redValue, int greenValue, int blueValue) {
+    private static int getRGB(int redValue, int greenValue, int blueValue) {
         return (redValue << 16) + (greenValue << 8) + blueValue;
     }
 
@@ -265,7 +266,7 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /** */ 
-    private static final int clip(int x) {
+    private static int clip(int x) {
         if (x < 0) {
             return 0;
         }
@@ -276,11 +277,13 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return src.getRaster().getBounds();
     }
 
     /* */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
 
         if (destCM == null) {
@@ -294,6 +297,7 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Float();
@@ -303,6 +307,7 @@ public class ZhoumxLanczosResample2Op implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

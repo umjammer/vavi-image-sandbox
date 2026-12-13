@@ -28,7 +28,7 @@ package vavix.awt.image.resample.enlarge.smilla;
  * @version 0.00 2010/09/14 nsano initial version <br>
  */
 public class Point implements Primitive<Point> {
-    private float x, y, z;
+    float x, y, z;
 
     public Point() {
         x = y = z = 0.0f;
@@ -44,6 +44,7 @@ public class Point implements Primitive<Point> {
         z = z0;
     }
 
+    @Override
     public Point operatorEqual(Point p) {
         x = p.x;
         y = p.y;
@@ -51,6 +52,7 @@ public class Point implements Primitive<Point> {
         return this;
     }
 
+    @Override
     public Point operatorPlusEqual(Point p) {
         x += p.x;
         y += p.y;
@@ -58,6 +60,7 @@ public class Point implements Primitive<Point> {
         return this;
     }
 
+    @Override
     public Point operatorMinusEqual(Point p) {
         x -= p.x;
         y -= p.y;
@@ -65,6 +68,7 @@ public class Point implements Primitive<Point> {
         return this;
     }
 
+    @Override
     public Point operatorMultiplyEqual(float a) {
         x *= a;
         y *= a;
@@ -72,29 +76,32 @@ public class Point implements Primitive<Point> {
         return this;
     }
 
+    @Override
     public Point operatorPlus(Point p) {
-        return p.operatorPlusEqual(this);
+        return new Point(x + p.x, y + p.y, z + p.z);
     }
 
+    @Override
     public Point operatorMinus(Point p) {
-        p.x = x - p.x;
-        p.y = y - p.y;
-        p.z = z - p.z;
-        return p;
+        return new Point(x - p.x, y - p.y, z - p.z);
     }
 
+    @Override
     public Point operatorMinus() {
         return new Point(-x, -y, -z);
     }
 
+    @Override
     public float operatorMultiply(Point p) {
         return x * p.x + y * p.y + z * p.z;
     }
 
+    @Override
     public Point operatorMultiply(float a) {
         return new Point(x * a, y * a, z * a);
     }
 
+    @Override
     public boolean isZero() {
         return x == 0.0 && y == 0.0 && z == 0.0;
     }
@@ -103,12 +110,14 @@ public class Point implements Primitive<Point> {
         return new Point(y * p.z - z * p.y, z * p.x - x * p.z, x * p.y - y * p.x);
     }
 
+    @Override
     public Point normalized() {
         float d = (float) Math.sqrt(x * x + y * y + z * z);
         d = 1.0f / d;
         return new Point(x * d, y * d, z * d);
     }
 
+    @Override
     public void normalize() {
         float d = (float) Math.sqrt(x * x + y * y + z * z);
         d = 1.0f / d;
@@ -117,14 +126,17 @@ public class Point implements Primitive<Point> {
         z *= d;
     }
 
+    @Override
     public float norm() {
         return (float) Math.sqrt(x * x + y * y + z * z);
     }
 
+    @Override
     public float norm1() {
         return (float) (1.0 / 3.0) * (Math.abs(x) + Math.abs(y) + Math.abs(z));
     }
 
+    @Override
     public void clip() {
         if (x < 0.0)
             x = 0.0f;
@@ -146,12 +158,14 @@ public class Point implements Primitive<Point> {
         z = ((col) & 255) * (1.0f / 255.0f);
     }
 
+    @Override
     public void addMul(float a, Point p) {
         x += a * p.x;
         y += a * p.y;
         z += a * p.z;
     }
 
+    @Override
     public void setZero() {
         x = y = z = 0.0f;
     }
@@ -170,8 +184,8 @@ public class Point implements Primitive<Point> {
         return ll;
     }
 
+    @Override
     public Point operatorMultiply(float a, Point p) {
-        p = p.operatorMultiplyEqual(a);
-        return p;
+        return p.operatorMultiply(a);
     }
 }

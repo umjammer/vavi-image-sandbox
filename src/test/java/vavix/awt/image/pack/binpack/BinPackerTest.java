@@ -21,7 +21,6 @@ import javax.imageio.ImageIO;
 
 import org.junit.jupiter.api.Test;
 
-import vavix.util.grep.FileDigger;
 import vavix.util.grep.RegexFileDigger;
 
 

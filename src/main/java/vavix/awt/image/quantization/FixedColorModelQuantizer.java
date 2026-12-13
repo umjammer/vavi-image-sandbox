@@ -85,7 +85,7 @@ public class FixedColorModelQuantizer {
 
     protected int[] pixels = null;
 
-    private IndexColorModel indexColorModel;
+    private final IndexColorModel indexColorModel;
 
     /** */
     public FixedColorModelQuantizer(Image image, int w, int h, IndexColorModel indexColorModel) throws IOException {

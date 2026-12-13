@@ -13,7 +13,7 @@
 
 #### formats
 
-  * jpeg (simd) (WIP)
+  * jpeg (simd, [libjpeg-turbo](https://libjpeg-turbo.org/) via jna, needs libturbojpeg >= 3.0)
   * qrcode
   * barcode
   * heif/avif
@@ -94,6 +94,7 @@ as a desktop mascot
  * https://johncostella.com/unblock/
  * https://github.com/phoboslab/qoi
  * https://github.com/stanio/xbrz-java
+ * https://github.com/play-co/bcif
 
 ---
 

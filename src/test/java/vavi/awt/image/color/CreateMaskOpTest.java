@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+import java.util.concurrent.CountDownLatch;
 import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
@@ -42,7 +42,10 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import vavi.awt.image.gif.GifRenderer;
 import vavi.awt.image.quantization.NeuralNetQuantizeOp;
@@ -71,7 +74,8 @@ public class CreateMaskOpTest {
         this.image = ImageIO.read(CreateMaskOpTest.class.getResourceAsStream("/sample.gif"));
     }
 
-//    @Test
+    @Test
+    @Disabled
     public void test02() throws Exception {
         int w = image.getWidth();
         int h = image.getHeight();
@@ -84,9 +88,10 @@ public class CreateMaskOpTest {
         }
     }
 
-    String output = "tmp/vavi.awt.image.color.CreateMaskOpTest.gif";
+    final String output = "tmp/vavi.awt.image.color.CreateMaskOpTest.gif";
 
-//    @Test
+    @Test
+    @Disabled
     public void test01() throws Exception {
         List<BufferedImage> images = new ArrayList<>();
         List<IIOMetadataNode> metadataNodes = new ArrayList<>();
@@ -104,15 +109,15 @@ public class CreateMaskOpTest {
 
                 BufferedImage maskImage = new CreateMaskIndexOp().filter(image, null);
                 BufferedImage tempImage = new ResampleMaskOp(.5f, .5f).filter(maskImage, null);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(maskImage), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(tempImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(maskImage), "mask", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(tempImage)); }
                 maskImage.flush();
                 maskImage = tempImage;
 
                 BufferedImage halfImage = new AwtResampleOp(.5, .5).filter(image, null);
                 tempImage = new MaskAsTransparentIndexOp(maskImage).filter(halfImage, null);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(halfImage), "half", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(tempImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(halfImage), "half", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(tempImage)); }
                 halfImage.flush();
                 halfImage = tempImage;
 
@@ -166,7 +171,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         imageDescriptorNode.setAttribute("interlaceFlag", String.valueOf(interlaceFlag));
     }
 
-//    @Test
+    @Test
+    @Disabled
     public void test04() throws Exception {
         List<BufferedImage> images = new ArrayList<>();
         List<IIOMetadataNode> metadataNodes = new ArrayList<>();
@@ -278,8 +284,8 @@ System.err.println("disposalMethod: " + disposalMethod);
                     tempImage3.flush();
                 }
 System.err.println(resampledImage);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(resampledImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(resampledImage)); }
                 images.add(resampledImage);
 
                 imageDescriptorNode.setAttribute("imageLeftPosition", String.valueOf(0));
@@ -364,8 +370,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
                 processedImage = new FillTransparentDiffIndexOp(backupImages.get(i - 1)).filter(tempImage3, null);
             }
 System.err.println(processedImage);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(processedImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(processedImage)); }
             backupImages.add(tempImage3);
             images.add(processedImage);
 
@@ -413,7 +419,8 @@ new PrettyPrinter(System.err).print(metadataNodes.get(i));
         ios.close();
     }
 
-//    @Test
+    @Test
+    @Disabled
     public void test05() throws Exception {
         ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
         ImageInputStream iis = new FileImageInputStream(new File(output));
@@ -433,9 +440,12 @@ System.err.println(image);
     }
 
     @Test
+    @DisplayName("gif animation by awt")
+    @EnabledIfSystemProperty(named = "vavi.test", matches = "ide")
     public void test99() throws Exception {
         final Image image = Toolkit.getDefaultToolkit().createImage(output);
         JPanel panel = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 g.drawImage(image, 0, 0, this);
             }
@@ -449,6 +459,8 @@ System.err.println(image);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.pack();
         frame.setVisible(true);
-        Thread.sleep(15000);
+
+        CountDownLatch cdl = new CountDownLatch(1);
+        cdl.await();
     }
 }

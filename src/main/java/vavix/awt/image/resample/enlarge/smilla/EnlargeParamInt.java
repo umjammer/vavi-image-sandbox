@@ -27,7 +27,7 @@ package vavix.awt.image.resample.enlarge.smilla;
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 2010/09/14 nsano initial version <br>
  */
-class EnlargeParamInt {
+public class EnlargeParamInt {
 
     /**
      * @param sharp 0 ~ 100 ?
@@ -46,12 +46,12 @@ class EnlargeParamInt {
         this.fractNoise = fractNoise;
     }
 
-    int sharp;
-    int flat;
-    int dither;
-    int deNoise;
-    int preSharp;
-    int fractNoise;
+    final int sharp;
+    final int flat;
+    final int dither;
+    final int deNoise;
+    final int preSharp;
+    final int fractNoise;
 
     public EnlargeParameter floatParam() {
         EnlargeParameter p = new EnlargeParameter();

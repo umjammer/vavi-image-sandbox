@@ -68,7 +68,7 @@ public class AnimationExtractor {
             Path out = dir.resolve(String.format("%03d_%05d.png", i, delay));
             ImageIO.write(renderedImage,  "PNG", Files.newOutputStream(out));
 
-            Path out2 = dir2.resolve(String.format("%03d.png", i, delay));
+            Path out2 = dir2.resolve(String.format("%03d_%05d.png", i, delay));
             ImageIO.write(image,  "PNG", Files.newOutputStream(out2));
         }
         iis.close();

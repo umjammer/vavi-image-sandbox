@@ -14,8 +14,6 @@ import java.awt.image.IndexColorModel;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,7 +75,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
  JOptionPane.showMessageDialog(null, new ImageIcon(image3), "fillTrancerateIndex 01", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
     }
 
-    int leastColor = 10;
+    final int leastColor = 10;
 
     @Test
     public void test02() {
@@ -90,7 +88,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         IndexColorModel icm = (IndexColorModel) targetImage.getColorModel();
         int trans = icm.getTransparentPixel();
         if (trans != -1) {
-            // 1. 透明色が設定されていればそれを使用する
+            // 1. if a transparent color is set, use it
             dst = new BufferedImage(icm, icm.createCompatibleWritableRaster(w, h), icm.isAlphaPremultiplied(), null);
 System.err.printf("trans defined: %d\n",  trans);
         } else {
@@ -134,8 +132,8 @@ System.err.printf("unused color: %d\n", i);
             }
 
             if (unusedColor != -1) {
-                // 2. 使用されていないパレットがあれば
-                //    そのパレットを透明色にする
+                // 2. if there is an unused palette entry,
+                //    make it the transparent color
                 trans = unusedColor;
                 IndexColorModel newIcm = new IndexColorModel(icm.getPixelSize(), mapSize, rs, gs, bs, trans);
                 dst = new BufferedImage(newIcm, newIcm.createCompatibleWritableRaster(w, h), newIcm.isAlphaPremultiplied(), null);
@@ -147,14 +145,14 @@ System.err.printf("trans unused color: %d %08x, %d/%d\n", trans, getRgb(trans, r
 //System.err.printf("last used color: %d: %08x count %d\n", list.get(list.size() - 1).getKey(), getRgb(list.get(list.size() - 1).getKey(), rs, gs, bs), list.get(list.size() - 1).getValue());
 
                 if (list.get(list.size() - 1).getValue() < leastColor) {
-                    // 3. パレットのピクセル数が #leastColor 以下の場合
-                    //    透明色になってもらう
+                    // 3. if the pixel count of a palette entry is below #leastColor,
+                    //    let it become the transparent color
                     trans = list.get(list.size() - 1).getKey();
                     IndexColorModel newIcm = new IndexColorModel(icm.getPixelSize(), mapSize, rs, gs, bs, trans);
                     dst = new BufferedImage(newIcm, newIcm.createCompatibleWritableRaster(w, h), newIcm.isAlphaPremultiplied(), null);
 System.err.printf("trans last used color: %d %08x\n",  trans, getRgb(trans, rs, bs, gs));
                 } else {
-                    // 4. パレットのピクセル数がいちばん多い色で塗りつぶす
+                    // 4. fill with the palette color having the most pixels
                     trans = list.get(0).getKey();
                     dst = new BufferedImage(icm, icm.createCompatibleWritableRaster(w, h), icm.isAlphaPremultiplied(), null);
 //System.err.printf("fill most used color %d, %08x\n", trans, getRgb(trans, rs, bs, gs));

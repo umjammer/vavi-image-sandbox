@@ -49,9 +49,9 @@ import vavix.awt.image.quantization.FixedColorModelQuantizeOp;
  */
 public class FixedColorModelQuantizerOpTest {
 
-    String input = "src/test/resources/sample.gif";
+    final String input = "src/test/resources/sample.gif";
 
-    String output = "tmp/vavi.awt.image.resample.FixedColorModelQuantizerOpTest.gif";
+    final String output = "tmp/vavi.awt.image.resample.FixedColorModelQuantizerOpTest.gif";
 
     @Test
     public void test01() throws Exception {
@@ -89,8 +89,7 @@ public class FixedColorModelQuantizerOpTest {
             backupImages.add(tempImage3);
 
 System.out.println("Image:" + i);
-            if (processedImage.getColorModel() instanceof IndexColorModel) {
-                IndexColorModel originalModel = (IndexColorModel) processedImage.getColorModel();
+            if (processedImage.getColorModel() instanceof IndexColorModel originalModel) {
                 int size = originalModel.getMapSize();
                 byte[] reds = new byte[size];
                 byte[] greens = new byte[size];
@@ -163,7 +162,7 @@ System.err.println("writer: " + writer);
         ios.close();
     }
 
-    String output2 = "tmp/vavi.awt.image.resample.FixedColorModelQuantizerOpTest_2.gif";
+    final String output2 = "tmp/vavi.awt.image.resample.FixedColorModelQuantizerOpTest_2.gif";
 
     @Test
     public void test02() throws Exception {
@@ -206,8 +205,8 @@ System.err.println("writer: " + writer);
                 tempImage4.flush();
             }
 System.err.println(processedImage);
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(processedImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(tempImage3), "resampled", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(processedImage)); }
             backupImages.add(tempImage3);
             images.add(processedImage);
 
@@ -246,9 +245,9 @@ if (System.getProperty("vavi.test", "").equals("ide"))
 new PrettyPrinter(System.err).print(metadataNodes.get(i));
             imageMetaData.setFromTree(metaFormatName, metadataNodes.get(i));
 
-if (System.getProperty("vavi.test", "").equals("ide"))
+if (System.getProperty("vavi.test", "").equals("ide")) {
  JOptionPane.showMessageDialog(null, null, "02", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(images.get(i)));
-            writer.writeToSequence(new IIOImage(images.get(i), null, imageMetaData), imageWriteParam);
+            writer.writeToSequence(new IIOImage(images.get(i), null, imageMetaData), imageWriteParam); }
             images.get(i).flush();
         }
 

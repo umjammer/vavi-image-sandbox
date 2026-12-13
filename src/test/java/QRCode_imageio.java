@@ -34,7 +34,7 @@ import vavi.util.qr.Qrcode;
 public class QRCode_imageio {
 
     /** */
-    private static Logger logger = Logger.getLogger(QRCode_imageio.class.getName());
+    private static final Logger logger = Logger.getLogger(QRCode_imageio.class.getName());
 
     /** */
     private static byte[] convert(boolean[][] qr) {

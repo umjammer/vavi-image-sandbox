@@ -61,7 +61,7 @@ public class ExifDecoder {
         fileDigger.dig(new File(args[0]));
     }
 
-    static ImageReader ir;
+    static final ImageReader ir;
     static {
         Iterator<?> it = ImageIO.getImageReadersByFormatName("jpeg");
         ir = (ImageReader) it.next();

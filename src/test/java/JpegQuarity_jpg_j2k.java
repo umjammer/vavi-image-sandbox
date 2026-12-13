@@ -41,7 +41,7 @@ import vavi.util.properties.annotation.PropsEntity;
 /**
  * Jpeg quality. (jpg, j2k)
  *
- * j2k reader は ImageConverter#convert のイメージをうまく扱えない
+ * the j2k reader cannot handle the image from ImageConverter#convert properly
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 07xxxx nsano initial version <br>
@@ -87,13 +87,14 @@ System.err.println(args[0]);
         qualitySlider.setMinimum(5);
         qualitySlider.setValue(75);
         qualitySlider.addChangeListener(new ChangeListener() {
-            ImageWriter iwL;
-            ImageWriter iwR;
+            final ImageWriter iwL;
+            final ImageWriter iwR;
             {
-                // BUG? JPEG の ImageWriter が Thread Safe じゃない気がする
+                // BUG? the JPEG ImageWriter does not seem to be Thread Safe
                 iwL = IIOUtil.getImageWriter("JPEG", classNameL);
                 iwR = IIOUtil.getImageWriter("JPEG", classNameR);
             }
+            @Override
             public void stateChanged(ChangeEvent event) {
                 JSlider source = (JSlider) event.getSource();
                 if (source.getValueIsAdjusting()) {

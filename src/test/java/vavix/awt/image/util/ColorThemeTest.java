@@ -33,7 +33,7 @@ import javax.swing.border.LineBorder;
  */
 public class ColorThemeTest {
 
-    Hsv hsv = new Hsv();
+    final Hsv hsv = new Hsv();
     {
         hsv.s = -1;
         hsv.v = -1;
@@ -83,6 +83,7 @@ System.err.println("hsv: " + hsv);
         void setColor(Color color) {
             this.color = color;
         }
+        @Override
         public void paint(Graphics g) {
 
         }
@@ -108,6 +109,7 @@ System.err.println("hsv: " + hsv);
         panel.setLayout(layout);
 
         final JPanel panelH = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 for (int i = 0; i < 360; i++) {
                     Hsv c = new Hsv();
@@ -120,6 +122,7 @@ System.err.println("hsv: " + hsv);
             }
         };
         final JPanel panelS = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 for (int i = 0; i < 360; i++) {
                     Hsv c = new Hsv();
@@ -132,6 +135,7 @@ System.err.println("hsv: " + hsv);
             }
         };
         final JPanel panelV = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 for (int i = 0; i < 360; i++) {
                     Hsv c = new Hsv();
@@ -146,6 +150,7 @@ System.err.println("hsv: " + hsv);
         panelH.setPreferredSize(new Dimension(360, 40));
         panelH.setOpaque(true);
         panelH.addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 app.hsv.h = e.getX();
                 app.hsv.s = -1;
@@ -164,6 +169,7 @@ System.err.println("hsv: " + hsv);
         panelS.setPreferredSize(new Dimension(360, 40));
         panelS.setOpaque(true);
         panelS.addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 app.hsv.s = e.getX() * 100f / 360;
                 panelV.repaint();
@@ -179,6 +185,7 @@ System.err.println("hsv: " + hsv);
         panelV.setPreferredSize(new Dimension(360, 40));
         panelV.setOpaque(true);
         panelV.addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 app.hsv.v = e.getX() * 100f / 360;
                 panelS.repaint();
@@ -216,6 +223,7 @@ System.err.println("hsv: " + hsv);
         }
         basePanel.add(panel);
         samples[0].addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
                 Color color = samples[0].getBackground();
                 if (e.isShiftDown()) {

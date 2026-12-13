@@ -48,6 +48,7 @@ public class QueueLinearFloodFillerTest {
         BufferedImage newImage = filler.getImage();
 
         JPanel panel = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 g.drawImage(newImage, 0, 0, this);
             }

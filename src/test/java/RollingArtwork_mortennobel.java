@@ -22,7 +22,7 @@ import vavix.awt.image.pixel.SimpleDrawOp;
  */
 public class RollingArtwork_mortennobel {
 
-    String file = "/erika.jpg";
+    final String file = "/erika.jpg";
 
     @Test
     public void test01() throws Exception {

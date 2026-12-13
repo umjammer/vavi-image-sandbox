@@ -30,6 +30,7 @@ public class ImageFilter extends javax.swing.filechooser.FileFilter {
      * @param f The File to run the directory/proper extension check on
      * @return Returns true if the File is a directory or accepted extension
      */
+    @Override
     public boolean accept(File f) {
         if (f.isDirectory()) {
             return true;
@@ -47,6 +48,7 @@ public class ImageFilter extends javax.swing.filechooser.FileFilter {
      * 
      * @return Returns the String description
      */
+    @Override
     public String getDescription() {
         return "Supported Image Files";
     }

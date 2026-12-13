@@ -37,26 +37,31 @@ class DirArray extends BasicArray<Point2> {
         super(Point2.class, sx, sy);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public DirArray smoothDouble() {
         return super.smoothDouble();
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public DirArray shrinkHalf() {
         return super.shrinkHalf();
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public DirArray shrink(int sizeXNew, int sizeYNew) {
         return super.shrink(sizeXNew, sizeYNew);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public DirArray splitLowFreq(int lenExp) {
         return super.splitLowFreq(lenExp);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public DirArray smooth() {
         return super.smooth();

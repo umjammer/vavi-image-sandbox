@@ -28,9 +28,9 @@ import vavix.awt.image.color.MaskAsTransparentIndexOp;
 public class ResampleIndexOp implements BufferedImageOp {
 
     /** */
-    private float sx;
+    private final float sx;
     /** */
-    private float sy;
+    private final float sy;
 
     /**
      * TODO hints
@@ -45,6 +45,7 @@ public class ResampleIndexOp implements BufferedImageOp {
      * @throws IllegalArgumentException src is not indexed color model image
      * @throws IllegalArgumentException TODO dst is not null
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (!(src.getColorModel() instanceof IndexColorModel)) {
             throw new IllegalArgumentException("not indexed color model image");
@@ -69,6 +70,7 @@ public class ResampleIndexOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -79,11 +81,13 @@ public class ResampleIndexOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, (int) (src.getWidth() * sx), (int) (src.getHeight() * sy));
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -93,6 +97,7 @@ public class ResampleIndexOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

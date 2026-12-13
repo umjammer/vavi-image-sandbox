@@ -25,14 +25,14 @@ import java.awt.image.ColorModel;
 public class SimpleJava2DResampleOp implements BufferedImageOp {
 
     /** */
-    private double sx;
+    private final double sx;
 
     /** */
-    private double sy;
+    private final double sy;
 
     /**
-     * @param sx 比率だよ！
-     * @param sy 比率だよ！
+     * @param sx it is a ratio!
+     * @param sy it is a ratio!
      */
     public SimpleJava2DResampleOp(double sx, double sy) {
         this.sx = sx;
@@ -43,6 +43,7 @@ public class SimpleJava2DResampleOp implements BufferedImageOp {
      * @param dst when null, created by
      *            {@link #createCompatibleDestImage(BufferedImage, ColorModel)}
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst == null) {
             dst = createCompatibleDestImage(src, src.getColorModel());
@@ -57,6 +58,7 @@ public class SimpleJava2DResampleOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -67,11 +69,13 @@ public class SimpleJava2DResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, (int) (src.getWidth() * sx), (int) (src.getHeight() * sy));
     }
 
     /* */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -81,6 +85,7 @@ public class SimpleJava2DResampleOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

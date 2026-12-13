@@ -10,20 +10,20 @@ public class MyFrame2  extends JFrame implements GLEventListener {
     GLU glu;
     GLUT glut;
 
-    GLCapabilities caps = new GLCapabilities();
-    GLJPanel mycanvas   = new GLJPanel(caps);
+    final GLCapabilities caps = new GLCapabilities();
+    final GLJPanel mycanvas   = new GLJPanel(caps);
 
-    String TitleString;
-    double[] eye = {40.0, 10.0, 20.0};
+    final String TitleString;
+    final double[] eye = {40.0, 10.0, 20.0};
 
-    float[] light_ambient = { 0.2f, 0.2f, 0.2f, 1.0f},
-          light_diffuse = { 1.0f, 1.0f, 1.0f, 1.0f},
-          light_specular = { 1.0f, 1.0f, 1.0f, 1.0f};
+    final float[] light_ambient = { 0.2f, 0.2f, 0.2f, 1.0f};
+    final float[] light_diffuse = { 1.0f, 1.0f, 1.0f, 1.0f};
+    final float[] light_specular = { 1.0f, 1.0f, 1.0f, 1.0f};
 
-    float[] emerald_ambient = {0.0215f,  0.1745f,   0.0215f,  1.0f},
-          emerald_diffuse = {0.07568f, 0.61424f,  0.07568f, 1.0f},
-          emerald_specular = {0.633f,   0.727811f, 0.633f,   1.0f},
-          emerald_shininess = {76.8f};
+    final float[] emerald_ambient = {0.0215f,  0.1745f,   0.0215f,  1.0f};
+    final float[] emerald_diffuse = {0.07568f, 0.61424f,  0.07568f, 1.0f};
+    final float[] emerald_specular = {0.633f,   0.727811f, 0.633f,   1.0f};
+    final float[] emerald_shininess = {76.8f};
 
     public MyFrame2(String title){
         mycanvas.addGLEventListener(this);
@@ -35,13 +35,14 @@ public class MyFrame2  extends JFrame implements GLEventListener {
     }
 
     public static void main(String[] args) {
-        // TODO 自動生成されたメソッド・スタブ
+        // TODO auto-generated method stub
         MyFrame2 myframe = new MyFrame2("材質カラー");
         myframe.setLocationRelativeTo(null);
         myframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         myframe.setVisible(true);
     }
 
+    @Override
     public void init(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
         glu  = new GLU();
@@ -60,6 +61,7 @@ public class MyFrame2  extends JFrame implements GLEventListener {
         gl.glEnable(GL.GL_LIGHT1);
         gl.glEnable(GL.GL_DEPTH_TEST);
     }
+    @Override
     public void display(GLAutoDrawable drawable){
         GL gl = drawable.getGL();
         //
@@ -85,10 +87,12 @@ public class MyFrame2  extends JFrame implements GLEventListener {
         glut.glutSolidDodecahedron();
         gl.glFlush();
     }
+    @Override
     public void displayChanged(GLAutoDrawable drawable, boolean modeChanged,
-            boolean deviceChanged){
+                               boolean deviceChanged){
 
     }
+    @Override
     public void reshape(GLAutoDrawable drawable, int x, int y, int w, int h){
         GL gl = drawable.getGL();
         //

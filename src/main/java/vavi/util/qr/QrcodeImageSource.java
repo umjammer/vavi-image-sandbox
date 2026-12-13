@@ -32,7 +32,7 @@ public class QrcodeImageSource implements ImageProducer {
     private ImageProducer ip;
 
     /** QRcode square size */
-    private int width;
+    private final int width;
 
     /** */
     private Color fg = Color.black;
@@ -103,8 +103,8 @@ public class QrcodeImageSource implements ImageProducer {
 
     /** */
     private static class ColorSwapFilter extends RGBImageFilter {
-        Color oldColor;
-        Color newColor;
+        final Color oldColor;
+        final Color newColor;
         /** */
         public ColorSwapFilter(Color oldColor, Color newColor) {
             canFilterIndexColorModel = true;
@@ -112,6 +112,7 @@ public class QrcodeImageSource implements ImageProducer {
             this.newColor = newColor;
         }
         /** */
+        @Override
         public int filterRGB(int x, int y, int rgb) {
 //System.err.println("[" + StringUtil.toHex8(rgb) + "], [" + oldColor + "],[" + newColor);
             return (oldColor.getRGB() == rgb) ? newColor.getRGB() : rgb;
@@ -131,26 +132,31 @@ public class QrcodeImageSource implements ImageProducer {
     }
 
     /** @see java.awt.image.ImageProducer#addConsumer(java.awt.image.ImageConsumer) */
+    @Override
     public void addConsumer(ImageConsumer ic) {
         ip.addConsumer(ic);
     }
 
     /** @see java.awt.image.ImageProducer#isConsumer(java.awt.image.ImageConsumer) */
+    @Override
     public boolean isConsumer(ImageConsumer ic) {
     return ip.isConsumer(ic);
     }
 
     /** @see java.awt.image.ImageProducer#removeConsumer(java.awt.image.ImageConsumer) */
+    @Override
     public void removeConsumer(ImageConsumer ic) {
         ip.removeConsumer(ic);
     }
 
     /** @see java.awt.image.ImageProducer#startProduction(java.awt.image.ImageConsumer) */
+    @Override
     public void startProduction(ImageConsumer ic) {
         ip.startProduction(ic);
     }
 
     /** @see java.awt.image.ImageProducer#requestTopDownLeftRightResend(java.awt.image.ImageConsumer) */
+    @Override
     public void requestTopDownLeftRightResend(ImageConsumer ic) {
         ip.requestTopDownLeftRightResend(ic);
     }

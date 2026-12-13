@@ -88,6 +88,7 @@ public class RollingArtwork {
                     }
                 }).start();
             }
+            @Override
             public void paint(Graphics g) {
 //System.err.println(c);
 //                g.setClip(new Rectangle(0, is[c].getHeight() / 3 * 2, is[c].getWidth(), is[c].getHeight()));

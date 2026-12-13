@@ -49,12 +49,13 @@ import org.junit.jupiter.api.Test;
 @Disabled
 public class Java2DResampleOpTest {
 
-    class JImageComponent extends JComponent {
+    static class JImageComponent extends JComponent {
 
         /** */
         private Image image;
 
         /** */
+        @Override
         public void update(Graphics g) {
             Border border = getBorder();
             int l = 0;
@@ -73,6 +74,7 @@ public class Java2DResampleOpTest {
         }
 
         /** */
+        @Override
         public void paint(Graphics g) {
             super.paint(g);
             update(g);
@@ -111,7 +113,7 @@ public class Java2DResampleOpTest {
         slider.setMinimum(1);
         slider.setValue(100);
         slider.addChangeListener(new ChangeListener() {
-            ImageWriter iw = ImageIO.getImageWritersByFormatName("JPEG").next(); // ちょっと適当か？
+            ImageWriter iw = ImageIO.getImageWritersByFormatName("JPEG").next(); // a bit arbitrary?
             {
                 String className = "com.sun.imageio.plugins.jpeg.JPEGImageWriter";
                 Class<?> clazz;
@@ -123,7 +125,7 @@ public class Java2DResampleOpTest {
                 Iterator<ImageWriter> iws = ImageIO.getImageWritersByFormatName("JPEG");
                 while (iws.hasNext()) {
                     ImageWriter tmpIw = iws.next();
-                    // BUG? JPEG の ImageWriter が Thread Safe じゃない気がする
+                    // BUG? the JPEG ImageWriter does not seem to be Thread Safe
                     if (clazz.isInstance(tmpIw)) {
                         iw = tmpIw;
                         System.err.println("ImageWriter: " + iw.getClass());
@@ -135,6 +137,7 @@ public class Java2DResampleOpTest {
                 }
             }
 
+            @Override
             public void stateChanged(ChangeEvent event) {
                 JSlider source = (JSlider) event.getSource();
                 if (source.getValueIsAdjusting()) {
@@ -227,8 +230,9 @@ public class Java2DResampleOpTest {
         g2.dispose();
 
         // Render the image untransformed
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, null, "Untransformed", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(srcImage));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, null, "Untransformed", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(srcImage)); }
+
 
         BufferedImage image = new BufferedImage(100, 640, BufferedImage.TYPE_INT_RGB);
         g2 = image.createGraphics();
@@ -241,8 +245,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
         g2.drawImage(srcImage, xform, null);
 
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Nearest Neighbor", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Nearest Neighbor", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image)); }
 
         // Render the image rotated (with BILINEAR)
         xform.setToIdentity();
@@ -251,8 +255,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g2.drawImage(srcImage, xform, null);
 
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Bilinear", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Bilinear", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image)); }
 
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setPaint(new TexturePaint(srcImage, new Rectangle2D.Float(0, 0, srcImage.getWidth(), srcImage.getHeight())));
@@ -262,8 +266,8 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         g2.transform(xform);
         g2.fillRect(0, 0, srcImage.getWidth(), srcImage.getHeight());
 
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Bilinear, Antialiased", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Bilinear, Antialiased", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image)); }
 
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
         g2.setPaint(new TexturePaint(srcImage, new Rectangle2D.Float(0, 0, srcImage.getWidth(), srcImage.getHeight())));
@@ -273,7 +277,7 @@ if (System.getProperty("vavi.test", "").equals("ide"))
         g2.transform(xform);
         g2.fillRect(0, 0, srcImage.getWidth(), srcImage.getHeight());
 
-if (System.getProperty("vavi.test", "").equals("ide"))
- JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Nearest Neighbor, Antialiased", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image));
+if (System.getProperty("vavi.test", "").equals("ide")) {
+ JOptionPane.showMessageDialog(null, new ImageIcon(srcImage), "Nearest Neighbor, Antialiased", JOptionPane.INFORMATION_MESSAGE, new ImageIcon(image)); }
     }
 }

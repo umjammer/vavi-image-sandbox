@@ -29,8 +29,8 @@ import javax.swing.JTextArea;
  */
 public class View extends JFrame {
     //sie variables for window
-    private static int _WIDTH = 500;
-    private static int _HEIGHT = 400;
+    private static final int _WIDTH = 500;
+    private static final int _HEIGHT = 400;
 
     //elements for JPanel
     private JTextArea input;
@@ -38,9 +38,9 @@ public class View extends JFrame {
     private JLabel image_input;
 
     //elements for Menu
-    private JMenuItem encode;
-    private JMenuItem decode;
-    private JMenuItem exit;
+    private final JMenuItem encode;
+    private final JMenuItem decode;
+    private final JMenuItem exit;
 
     /**
      * Constructor for View class

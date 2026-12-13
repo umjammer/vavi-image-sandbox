@@ -39,17 +39,17 @@ import vavix.awt.image.resample.enlarge.noids.image.scaling.view.ScalerFactory;
 public class NoidsEnlargeOp implements BufferedImageOp {
 
     /** */
-    private double sx;
+    private final double sx;
     /** */
-    private double sy;
+    private final double sy;
 
     /** */
     @SuppressWarnings("unused")
-    private int hint;
+    private final int hint;
 
-    private int margin = 1;
+    private final int margin = 1;
 
-    int destMargin;
+    final int destMargin;
 
     /**
      * @param sx x scaling
@@ -71,6 +71,7 @@ public class NoidsEnlargeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dest) {
 
         if (src.getType() != BufferedImage.TYPE_INT_ARGB) {
@@ -160,6 +161,7 @@ public class NoidsEnlargeOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model 
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle2D destBounds = getBounds2D(src);
         if (destCM != null) {
@@ -170,11 +172,13 @@ public class NoidsEnlargeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, (int) (src.getWidth() * sx), (int) (src.getHeight() * sy));
     }
 
     /* */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -184,6 +188,7 @@ public class NoidsEnlargeOp implements BufferedImageOp {
     }
 
     /* TODO implement */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

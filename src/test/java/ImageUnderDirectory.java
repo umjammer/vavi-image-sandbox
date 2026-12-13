@@ -40,6 +40,7 @@ public class ImageUnderDirectory {
      */
     public static void main(String[] args) throws Exception {
         final JPanel panel = new JPanel() {
+            @Override
             public void paint(Graphics g) {
                 g.drawImage(image, 0, 0, this);
             }

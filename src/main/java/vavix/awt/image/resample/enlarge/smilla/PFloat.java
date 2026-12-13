@@ -39,67 +39,81 @@ class PFloat implements Primitive<PFloat> {
         x = f;
     }
 
+    @Override
     public PFloat operatorEqual(PFloat p) {
         x = p.x;
         return this;
     }
 
+    @Override
     public PFloat operatorPlusEqual(PFloat p) {
         x += p.x;
         return this;
     }
 
+    @Override
     public PFloat operatorMinusEqual(PFloat p) {
         x -= p.x;
         return this;
     }
 
+    @Override
     public PFloat operatorMultiplyEqual(float a) {
         x *= a;
         return this;
     }
 
+    @Override
     public PFloat operatorPlus(PFloat p) {
-        return p.operatorPlusEqual(this);
+        return new PFloat(x + p.x);
     }
 
+    @Override
     public PFloat operatorMinus(PFloat p) {
-        p.x = x - p.x;
-        return p;
+        return new PFloat(x - p.x);
     }
 
+    @Override
     public PFloat operatorMinus() {
         return new PFloat(-x);
     }
 
+    @Override
     public float operatorMultiply(PFloat p) {
         return x * p.x;
     }
 
+    @Override
     public PFloat operatorMultiply(float a) {
         return new PFloat(x * a);
     }
 
+    @Override
     public boolean isZero() {
         return x == 0.0;
     }
 
+    @Override
     public PFloat normalized() {
         return new PFloat(1.0f);
     }
 
+    @Override
     public void normalize() {
         x = 1.0f;
     }
 
+    @Override
     public float norm() {
         return Math.abs(x);
     }
 
+    @Override
     public float norm1() {
         return Math.abs(x);
     }
 
+    @Override
     public void clip() {
         if (x < 0.0)
             x = 0.0f;
@@ -107,10 +121,12 @@ class PFloat implements Primitive<PFloat> {
             x = 1.0f;
     }
 
+    @Override
     public void addMul(float a, PFloat p) {
         x += a * p.x;
     }
 
+    @Override
     public void setZero() {
         x = 0.0f;
     }
@@ -119,9 +135,9 @@ class PFloat implements Primitive<PFloat> {
         return x;
     }
 
+    @Override
     public PFloat operatorMultiply(float a, PFloat p) {
-        p.operatorMultiplyEqual(a);
-        return p;
+        return p.operatorMultiply(a);
     }
 
     public String toString() {

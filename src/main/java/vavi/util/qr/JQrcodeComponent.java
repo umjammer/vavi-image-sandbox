@@ -28,7 +28,7 @@ import javax.swing.border.LineBorder;
 public class JQrcodeComponent extends JComponent {
 
     /** */
-    private Image image;
+    private final Image image;
 
     /**
      *
@@ -54,6 +54,7 @@ public class JQrcodeComponent extends JComponent {
     }
 
     /** */
+    @Override
     public void update(Graphics g) {
         Border border = getBorder();
         int l = 0;
@@ -72,6 +73,7 @@ public class JQrcodeComponent extends JComponent {
     }
 
     /** */
+    @Override
     public void paint(Graphics g) {
         super.paint(g);
 //        Dimension d = getSize();

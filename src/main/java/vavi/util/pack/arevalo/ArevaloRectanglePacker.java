@@ -21,7 +21,6 @@ package vavi.util.pack.arevalo;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -97,6 +96,7 @@ public class ArevaloRectanglePacker extends RectanglePacker {
          * @param right Right anchor point that will be compared
          * @return The relation of the two anchor point's ranks to each other
          */
+        @Override
         public int compare(Point left, Point right) {
             // return Math.min(left.X, left.Y) - Math.min(right.X, right.Y);
             return (left.x + left.y) - (right.x + right.y);
@@ -381,8 +381,8 @@ public class ArevaloRectanglePacker extends RectanglePacker {
     private int actualPackingAreaHeight;
 
     /** Rectangles contained in the packing area */
-    private List<Rectangle> packedRectangles;
+    private final List<Rectangle> packedRectangles;
 
     /** Anchoring points where new rectangles can potentially be placed */
-    private List<Point> anchors;
+    private final List<Point> anchors;
 }

@@ -25,14 +25,14 @@ public class QueueLinearFloodFiller {
     private int width = 0;
     private int height = 0;
     // internal, initialized per fill
-    private boolean[] pixelsChecked;
+    private final boolean[] pixelsChecked;
     private int fillColor = 0;
     private int[] startColor;
-    private int[] pixels;
+    private final int[] pixels;
 
     //Queue of floodfill ranges
-    protected Queue<FloodFillRange> ranges;
-    private int imageType;
+    protected final Queue<FloodFillRange> ranges;
+    private final int imageType;
 
     public QueueLinearFloodFiller(BufferedImage image) {
         this.width = image.getWidth();
@@ -106,7 +106,7 @@ public class QueueLinearFloodFiller {
         linearFill(x, y);
 
         // Call floodfill routine while floodfill ranges still exist on the queue
-        while (ranges.size() > 0) {
+        while (!ranges.isEmpty()) {
             // Get Next Range Off the Queue
             FloodFillRange range = ranges.remove();
 
@@ -196,9 +196,9 @@ public class QueueLinearFloodFiller {
 
     /** Represents a linear range to be filled and branched from. */
     protected static class FloodFillRange {
-        public int startX;
-        public int endX;
-        public int y;
+        public final int startX;
+        public final int endX;
+        public final int y;
         public FloodFillRange(int startX, int endX, int y) {
             this.startX = startX;
             this.endX = endX;

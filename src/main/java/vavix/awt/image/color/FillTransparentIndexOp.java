@@ -16,8 +16,6 @@ import java.awt.image.ColorModel;
 import java.awt.image.IndexColorModel;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,15 +48,16 @@ public class FillTransparentIndexOp implements BufferedImageOp {
 
     /**
      * <ol>
-     * <li>透明色が設定されていればそれを使用する</li>
-     * <li>使用されていないパレットがあればそのパレットを透明色にする</li>
-     * <li>パレットのピクセル数が #leastColor 以下の場合透明色になってもらう</li>
-     * <li>パレットのピクセル数がいちばん多い色で塗りつぶす</li>
+     * <li>if a transparent color is set, use it</li>
+     * <li>if there is an unused palette entry, make it the transparent color</li>
+     * <li>if the pixel count of a palette entry is below #leastColor, let it become the transparent color</li>
+     * <li>fill with the palette color having the most pixels</li>
      * </ol>
      *
      * @param src just use for size
      * @param dst currently, should not be set
      */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dst) {
         if (dst != null) { // TODO implement
             throw new IllegalArgumentException("not implemented yet");
@@ -69,7 +68,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
         IndexColorModel icm = (IndexColorModel) targetImage.getColorModel();
         int trans = icm.getTransparentPixel();
         if (trans != -1) {
-            // 1. 透明色が設定されていればそれを使用する
+            // 1. if a transparent color is set, use it
             dst = createCompatibleDestImage(src, icm);
 //System.err.printf("trans defined: %d\n",  trans);
         } else {
@@ -113,8 +112,8 @@ public class FillTransparentIndexOp implements BufferedImageOp {
             }
 
             if (unusedColor != -1) {
-                // 2. 使用されていないパレットがあれば
-                //    そのパレットを透明色にする
+                // 2. if there is an unused palette entry,
+                //    make it the transparent color
                 trans = unusedColor;
                 IndexColorModel newIcm = new IndexColorModel(icm.getPixelSize(), mapSize, rs, gs, bs, trans);
                 dst = createCompatibleDestImage(src, newIcm);
@@ -144,14 +143,14 @@ public class FillTransparentIndexOp implements BufferedImageOp {
         //System.err.printf("last used color: %d: %08x count %d\n", list.get(list.size() - 1).getKey(), getRgb(list.get(list.size() - 1).getKey(), rs, gs, bs), list.get(list.size() - 1).getValue());
 
                 if (list.get(list.size() - 1).getValue() < leastColor) {
-                    // 3. パレットのピクセル数が #leastColor 以下の場合
-                    //    透明色になってもらう
+                    // 3. if the pixel count of a palette entry is below #leastColor,
+                    //    let it become the transparent color
                     trans = list.get(list.size() - 1).getKey();
                     IndexColorModel newIcm = new IndexColorModel(icm.getPixelSize(), mapSize, rs, gs, bs, trans);
                     dst = createCompatibleDestImage(src, newIcm);
             //System.err.printf("trans last used color: %d %08x\n",  trans, getRgb(trans, rs, bs, gs));
                 } else {
-                    // 4. パレットのピクセル数がいちばん多い色で塗りつぶす
+                    // 4. fill with the palette color having the most pixels
                     trans = list.get(0).getKey();
                     dst = createCompatibleDestImage(src, icm);
             //System.err.printf("fill most used color %d, %08x\n", trans, getRgb(trans, rs, bs, gs));
@@ -176,6 +175,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     /**
      * @param destCM when null, used src color model
      */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
         Rectangle destBounds = (Rectangle) getBounds2D(src);
         if (destCM != null) {
@@ -186,11 +186,13 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     }
 
     /** */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return new Rectangle(0, 0, src.getWidth(), src.getHeight());
     }
 
     /** */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Double();
@@ -200,6 +202,7 @@ public class FillTransparentIndexOp implements BufferedImageOp {
     }
 
     /** TODO impl */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

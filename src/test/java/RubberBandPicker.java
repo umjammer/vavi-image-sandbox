@@ -22,11 +22,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import java.util.function.BiConsumer;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
@@ -63,7 +61,7 @@ Debug.println("inExt: " + args[3]);
 
     static class Mark {
         BufferedImage image;
-        Color color;
+        final Color color;
 
         Mark(String filename, Color color) throws IOException {
             this.color = color;
@@ -80,10 +78,10 @@ Debug.println("inExt: " + args[3]);
 
     static class Page {
         static final double THRESHOLD = 0.6;
-        Path path;
+        final Path path;
         BufferedImage original;
         BufferedImage image;
-        Map<Mark, Rectangle> markers = new HashMap<>();
+        final Map<Mark, Rectangle> markers = new HashMap<>();
         double threshold = THRESHOLD;
 
         Page(Path path) throws IOException {
@@ -116,9 +114,9 @@ Debug.println("inExt: " + args[3]);
     static class Model {
 
         int index = 0;
-        List<Page> pages = new ArrayList<>();
+        final List<Page> pages = new ArrayList<>();
 
-        View view;
+        final View view;
 
         Random random = new Random();
 

@@ -25,7 +25,7 @@ import java.io.IOException;
 public class FixedColorModelQuantizeOp implements BufferedImageOp {
 
     /** */
-    private IndexColorModel indexColorModel;
+    private final IndexColorModel indexColorModel;
 
     /** */
     public FixedColorModelQuantizeOp(IndexColorModel indexColorModel) {
@@ -33,6 +33,7 @@ public class FixedColorModelQuantizeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public BufferedImage filter(BufferedImage src, BufferedImage dest) {
         try {
             FixedColorModelQuantizer quantizer = new FixedColorModelQuantizer(src, src.getWidth(), src.getHeight(), indexColorModel);
@@ -58,11 +59,13 @@ public class FixedColorModelQuantizeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Rectangle2D getBounds2D(BufferedImage src) {
         return src.getRaster().getBounds();
     }
 
     /* */
+    @Override
     public BufferedImage createCompatibleDestImage(BufferedImage src, ColorModel destCM) {
 
         if (destCM == null) {
@@ -76,6 +79,7 @@ public class FixedColorModelQuantizeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public Point2D getPoint2D(Point2D srcPt, Point2D dstPt) {
         if (dstPt == null) {
             dstPt = new Point2D.Float();
@@ -85,6 +89,7 @@ public class FixedColorModelQuantizeOp implements BufferedImageOp {
     }
 
     /* */
+    @Override
     public RenderingHints getRenderingHints() {
         return null;
     }

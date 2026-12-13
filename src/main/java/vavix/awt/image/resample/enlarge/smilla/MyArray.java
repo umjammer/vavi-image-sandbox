@@ -44,14 +44,17 @@ class MyArray extends BasicArray<PFloat> {
         return get(x, y).toF();
     }
 
+    @Override
     public void set(int x, int y, PFloat p) {
         super.set(x, y, p);
     }
 
+    @Override
     public void add(int x, int y, PFloat p) {
         super.add(x, y, p);
     }
 
+    @Override
     public void sub(int x, int y, PFloat p) {
         super.sub(x, y, p);
     }
@@ -68,26 +71,31 @@ class MyArray extends BasicArray<PFloat> {
         sub(x, y, new PFloat(p));
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public MyArray smoothDouble() {
         return super.smoothDouble();
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public MyArray shrinkHalf() {
         return super.shrinkHalf();
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public MyArray shrink(int sizeXNew, int sizeYNew) {
         return super.shrink(sizeXNew, sizeYNew);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public MyArray splitLowFreq(int lenExp) {
         return super.splitLowFreq(lenExp);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public MyArray smooth() {
         return super.smooth();

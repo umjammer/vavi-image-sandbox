@@ -46,6 +46,7 @@ public class AwtResampleOpTest {
         private Image image;
 
         /** */
+        @Override
         public void update(Graphics g) {
             Border border = getBorder();
             int l = 0;
@@ -64,6 +65,7 @@ public class AwtResampleOpTest {
         }
 
         /** */
+        @Override
         public void paint(Graphics g) {
             super.paint(g);
             update(g);
@@ -90,7 +92,7 @@ public class AwtResampleOpTest {
     JLabel statusLabel;
 
 //    String input = "erika.jpg";
-    String input = "voiceInboundCall.jpg";
+final String input = "voiceInboundCall.jpg";
 
     void test00() throws Exception {
         BufferedImage image = ImageIO.read(AwtResampleOpTest.class.getResource(input));
@@ -105,7 +107,7 @@ System.err.println(w + ", " + h);
         slider.setMinimum(1);
         slider.setValue(100);
         slider.addChangeListener(new ChangeListener() {
-            ImageWriter iw = ImageIO.getImageWritersByFormatName("JPEG").next(); // ちょっと適当か？
+            ImageWriter iw = ImageIO.getImageWritersByFormatName("JPEG").next(); // a bit arbitrary?
             {
                 String className = "com.sun.imageio.plugins.jpeg.JPEGImageWriter";
                 Class<?> clazz;
@@ -117,7 +119,7 @@ System.err.println(w + ", " + h);
                 Iterator<ImageWriter> iws = ImageIO.getImageWritersByFormatName("JPEG");
                 while (iws.hasNext()) {
                     ImageWriter tmpIw = iws.next();
-                    // BUG? JPEG の ImageWriter が Thread Safe じゃない気がする
+                    // BUG? the JPEG ImageWriter does not seem to be Thread Safe
                     if (clazz.isInstance(tmpIw)) {
                         iw = tmpIw;
 System.err.println("ImageWriter: " + iw.getClass());
@@ -128,6 +130,7 @@ System.err.println("ImageWriter: " + iw.getClass());
                     throw new IllegalStateException("no suitable ImageWriter");
                 }
             }
+            @Override
             public void stateChanged(ChangeEvent event) {
                 JSlider source = (JSlider) event.getSource();
                 if (source.getValueIsAdjusting()) {
